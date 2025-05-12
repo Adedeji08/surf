@@ -3,8 +3,6 @@ import SignUp from "../pages/auth/signup";
 import Signin from "../pages/auth/signin/signin";
 import ForgotPassword from "../pages/auth/forgot-password";
 
-
-
 // ================|| ROUTING RENDER ||================ //
 
 export default function ThemeRoutes() {

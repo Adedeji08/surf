@@ -19,7 +19,7 @@ const ForgotPassword = () => {
         Back to Sign In
       </Link>
       <h1 className="text-[24px] text-[#1E293B] text-center font-semibold mt-5">
-        Reset password
+        Forgot password
       </h1>
       <p className="text-[#4B5563] text-[14px] text-center">
         Please provide your email address, and we will send you a link to

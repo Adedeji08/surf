@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 
 const baseURL =
-  process.env.REACT_APP_BACKEND_URL ||
-  "https://staging-vendstash.mitochronhub.com";
+  process.env.REACT_APP_BACKEND_URL || "http://13.48.123.205:3000/api/v1";
 let unauthorizedHandled = false;
 
 export default function useRequest(

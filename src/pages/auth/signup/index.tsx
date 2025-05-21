@@ -69,10 +69,13 @@ const SignUp = () => {
         <div className="border-t border-gray-300 flex-1"></div>
       </div>
 
-      <Indicator step={step} setStep={(newStep) => {
-        setDirection(newStep > step ? "forward" : "backward");
-        setStep(newStep);
-      }} />
+      <Indicator
+        step={step}
+        setStep={(newStep) => {
+          setDirection(newStep > step ? "forward" : "backward");
+          setStep(newStep);
+        }}
+      />
 
       <form onSubmit={handleSubmit(onSubmit)}>
         <AnimatePresence mode="wait" initial={false} custom={direction}>
@@ -86,13 +89,22 @@ const SignUp = () => {
           >
             {step === 1 && <PersonalDetails control={control} />}
             {step === 2 && (
-              <SecurityDetails control={control} watch={watch} setValue={setValue} />
+              <SecurityDetails
+                control={control}
+                watch={watch}
+                setValue={setValue}
+              />
             )}
             {step === 3 && <BusinessInfo control={control} />}
           </motion.div>
         </AnimatePresence>
 
-        <Button size="lg" variant="primary" className="w-full mt-5" type="submit">
+        <Button
+          size="lg"
+          variant="primary"
+          className="w-full mt-5"
+          type="submit"
+        >
           {step === 3 ? "Create account" : "Next"}
         </Button>
       </form>

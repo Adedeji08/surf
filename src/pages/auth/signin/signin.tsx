@@ -1,27 +1,52 @@
 import React, { useState } from "react";
 import { Card } from "../../../components/card";
 import { CloseEye, GoogleIcon, OpenEye } from "../../../assets/icon";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Input from "../../../components/input";
 import Button from "../../../components/button";
+import useRequest from "../../../components/hook/use-req";
+import { showToast } from "../../../components/toast";
 
 const Signin = () => {
   const { handleSubmit, control, watch, setValue } = useForm();
   const password = watch("password");
-
+const navigate = useNavigate()
   const [viewPassword, setViewPassword] = useState(false);
-
+ const { loading, makeRequest } = useRequest(
+    "/auth/login",
+    "POST"
+  );
   const handleShowPassword = () => setViewPassword((prev) => !prev);
   const handleMouseDownPassword = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
   };
+
+    const handleLogin = handleSubmit(async (formData) => {
+    const user = {
+      email: formData.email,
+      password: formData.password,
+    };
+    const [response] = await makeRequest(user);
+    if (response.status) {
+      localStorage.setItem("token", response.data?.token);
+      showToast(response.message, true, {
+        position: "top-right",
+      });
+      navigate("/");
+    } else {
+      showToast(response?.message || "Login failed", false, {
+        position: "top-right",
+      });
+    }
+  });
+
   return (
     <Card
       title="Welcome to SurfAds"
       subtitle="Sign in to manage your WiFi hotspots"
     >
-      <form>
+      <form onSubmit={handleLogin} className="w-full">
         <Controller
           name="email"
           control={control}
@@ -100,6 +125,7 @@ const Signin = () => {
           variant="primary"
           className="w-full mt-5"
           type="submit"
+          href="/"
         >
           Sign in
         </Button>

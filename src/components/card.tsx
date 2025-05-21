@@ -43,13 +43,13 @@ export function Card(props: CardProps) {
         className={`rounded-[12px] bg-white md:w-[500px] md:mx-auto w-[92%] shadow-xl border-t-[4px] border-[#3730A3] ${classNames}`}
       >
         {title && (
-          <h2 className="text-[16px] text-[#2B2B2B] lg:text-xl font-semibold text-center mt-6">
+          <h2 className="text-[24px] text-[#1E293B] text-center font-semibold mt-5">
             {title}
           </h2>
         )}
 
         {subtitle && (
-          <span className="text-[12px] block lg:text-sm text-gray-500 text-center mt-1">
+          <span className="block md:text-[14px] mt-1 text-[#4B5563] text-[12px] text-center">
             {subtitle}
           </span>
         )}

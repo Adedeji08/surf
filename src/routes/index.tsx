@@ -2,6 +2,7 @@ import { useRoutes } from "react-router-dom";
 import SignUp from "../pages/auth/signup";
 import Signin from "../pages/auth/signin/signin";
 import ForgotPassword from "../pages/auth/forgot-password";
+import ResetPassword from "../pages/auth/reset-password";
 
 // ================|| ROUTING RENDER ||================ //
 
@@ -11,6 +12,6 @@ export default function ThemeRoutes() {
     { path: "/signup", element: <SignUp /> },
     { path: "/signin", element: <Signin /> },
     { path: "/forgot-password", element: <ForgotPassword /> },
-   
+    { path: "/reset-password/:id", element: <ResetPassword /> },
   ]);
 }

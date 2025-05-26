@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
+import { showToast } from "../toast";
 
 const baseURL =
-  process.env.REACT_APP_BACKEND_URL || "http://13.48.123.205:3000/api/v1";
+  process.env.REACT_APP_BACKEND_URL || "https://surfads-be.onrender.com/api/v1";
 let unauthorizedHandled = false;
 
 export default function useRequest(
@@ -61,13 +62,13 @@ export default function useRequest(
 
       // Only show toast for non-GET methods or specific status codes
       if (method === "GET" && response.status === 500) {
-        // showToast(
-        //   json.message || "An error occurred, please try again",
-        //   false,
-        //   {
-        //     position: "top-right",
-        //   }
-        // );
+        showToast(
+          json.message || "An error occurred, please try again",
+          false,
+          {
+            position: "top-right",
+          }
+        );
       }
 
       setLoading(false);
@@ -82,9 +83,9 @@ export default function useRequest(
           error?.message === "Failed to fetch"
             ? "Network error, please check your connection."
             : "An error occurred, please try again";
-        // showToast(errorMessage, false, {
-        //   position: "top-right",
-        // });
+        showToast(errorMessage, false, {
+          position: "top-right",
+        });
       }
 
       // Return default error response

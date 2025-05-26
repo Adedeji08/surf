@@ -1,36 +1,35 @@
 import React, { useState } from "react";
 import { Card } from "../../../components/card";
-import { CloseEye, GoogleIcon, OpenEye } from "../../../assets/icon";
+import { CloseEye, OpenEye } from "../../../assets/icon";
 import { Link, useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Input from "../../../components/input";
 import Button from "../../../components/button";
 import useRequest from "../../../components/hook/use-req";
 import { showToast } from "../../../components/toast";
+import { ClockLoader } from "react-spinners";
 
 const Signin = () => {
-  const { handleSubmit, control, watch, setValue } = useForm();
-  const password = watch("password");
-const navigate = useNavigate()
+  const { handleSubmit, control } = useForm();
+  const navigate = useNavigate();
   const [viewPassword, setViewPassword] = useState(false);
- const { loading, makeRequest } = useRequest(
-    "/auth/login",
-    "POST"
-  );
+  const { loading, makeRequest } = useRequest("/auth/login", "POST");
   const handleShowPassword = () => setViewPassword((prev) => !prev);
   const handleMouseDownPassword = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
   };
 
-    const handleLogin = handleSubmit(async (formData) => {
+  const handleLogin = handleSubmit(async (formData) => {
     const user = {
       email: formData.email,
       password: formData.password,
     };
     const [response] = await makeRequest(user);
-    if (response.status) {
-      localStorage.setItem("token", response.data?.token);
-      showToast(response.message, true, {
+    console.log(response.token);
+    if (response.errored) {
+      localStorage.setItem("token", response?.token);
+       localStorage.setItem("user", response?.userReponse);
+      showToast(response.message || 'Sign in successfully', true, {
         position: "top-right",
       });
       navigate("/");
@@ -80,7 +79,7 @@ const navigate = useNavigate()
           render={({ field, fieldState }) => (
             <div className="w-full relative">
               <Input
-                label="Create Password"
+                label="Password"
                 type={viewPassword ? "text" : "password"}
                 value={field.value}
                 className="w-full mt-4"
@@ -125,23 +124,26 @@ const navigate = useNavigate()
           variant="primary"
           className="w-full mt-5"
           type="submit"
-          href="/"
         >
-          Sign in
+          {loading ? (
+            <ClockLoader color="#ffffff" loading={loading} size={20} />
+          ) : (
+            "Sign in"
+          )}
         </Button>
       </form>
 
       {/* Divider */}
-      <div className="flex items-center justify-center mt-5">
+      {/* <div className="flex items-center justify-center mt-5">
         <div className="border-t border-gray-300 flex-1"></div>
         <div className="mx-4 text-sm text-gray-500">Or</div>
         <div className="border-t border-gray-300 flex-1"></div>
-      </div>
+      </div> */}
 
-      <button className="w-full text-[14px] py-2 px-4 border border-[#A5B4FC] text-[#4B5563] rounded-md flex gap-3 items-center justify-center mt-5">
+      {/* <button className="w-full text-[14px] py-2 px-4 border border-[#A5B4FC] text-[#4B5563] rounded-md flex gap-3 items-center justify-center mt-5">
         <GoogleIcon />
         Login with Google
-      </button>
+      </button> */}
 
       <p className="text-[#4B5563] text-[14px] text-center mt-4">
         Don't have an account? 

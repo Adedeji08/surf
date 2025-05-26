@@ -12,11 +12,11 @@ const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
 
   useEffect(() => {
     if (isLoggedIn === null && !hasShownToast) {
-      navigate("/", { replace: true });
+      navigate("/signin", { replace: true });
       setHasShownToast(true);
     }
     if (isLoggedIn && window.location.pathname === "/") {
-      navigate("/overview", { replace: true });
+      navigate("/", { replace: true });
     }
   }, [isLoggedIn, navigate, hasShownToast]);
 

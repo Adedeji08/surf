@@ -13,6 +13,6 @@ export default function ThemeRoutes() {
     { path: "/signup", element: <SignUp /> },
     { path: "/signin", element: <Signin /> },
     { path: "/forgot-password", element: <ForgotPassword /> },
-    { path: "/reset-password/:id", element: <ResetPassword /> },
+    { path: "/reset-password/:token", element: <ResetPassword /> },
   ]);
 }

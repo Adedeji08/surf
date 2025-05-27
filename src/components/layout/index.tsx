@@ -1,20 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import {  Outlet, useLocation } from "react-router-dom";
 import classNames from "classnames";
 import Sidebar1 from "./sidebar/index";
 import useRequest from "../hook/use-req";
 import DashBoardsHeader from "./dashboard-header";
 import { LogoIcon } from "../../assets/icon";
-
-interface User {
-  fullname: string;
-  userType: string;
-  profilePhoto: string;
-}
+import { Profile } from "../types";
 
 const DashboardLayout = () => {
   const { pathname } = useLocation();
-  const [user, setUser] = useState<User>();
+  const [user, setUser] = useState<Profile | null>(null);
+  const userToken = localStorage.getItem("token");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
@@ -25,10 +21,10 @@ const DashboardLayout = () => {
     pathname.includes("account") || pathname.includes("create-link");
   // const showSidebar = !pathname.startsWith("/notification");
 
-  const { makeRequest: getUser } = useRequest("/user/profile", "GET");
+  const { makeRequest: getProfile } = useRequest("/auth/user", "GET", {
+    Authorization: `Bearer ${userToken}`,
+  });
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const [isSignoutModalVisible, setIsSignoutModalVisible] = useState(false);
-  const navigate = useNavigate();
 
   const handleCloseSidebar = () => {
     setSidebarOpen(false);
@@ -36,7 +32,7 @@ const DashboardLayout = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const [response] = await getUser();
+      const [response] = await getProfile();
       setUser(response?.data);
     };
     fetchData();
@@ -96,9 +92,6 @@ const DashboardLayout = () => {
     }
   }, [sidebarBackgroundCheck]);
 
-  const toggleDropdown = () => {
-    setDropdownOpen((prev) => !prev);
-  };
 
   const handleClickOutside = (event: MouseEvent) => {
     if (
@@ -119,16 +112,6 @@ const DashboardLayout = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [dropdownOpen]);
-
-  //   const handleSignOut = () => {
-  //     signOut();
-  //     toggleSignoutModal();
-  //     navigate("/");
-  //   };
-
-  const toggleSignoutModal = () => {
-    setIsSignoutModalVisible(!isSignoutModalVisible);
-  };
 
   const toggleSidebar = () => {
     setSidebarOpen((prev) => !prev);
@@ -152,7 +135,6 @@ const DashboardLayout = () => {
             )}
             onClick={toggleSidebar}
           >
-            
             <svg
               width="20"
               height="20"
@@ -212,9 +194,9 @@ const DashboardLayout = () => {
         })}
         // style={{ paddingLeft: sidebarOpen ? "0" : "0" }}
       >
-        {!isSettings && <DashBoardsHeader />}
+        {!isSettings && <DashBoardsHeader user={user} />}
         <div
-          className={classNames("bg-[#FAFAFA] border h-screen", {
+          className={classNames("bg-[#FAFAFA] border", {
             "rounded-none border-none": !showSidebar,
           })}
         >

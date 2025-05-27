@@ -11,5 +11,8 @@ export { ReactComponent as Hotspot } from './images/hotspot.svg';
 export { ReactComponent as Locations } from './images/location.svg';
 export { ReactComponent as Splashes } from './images/splash.svg';
 export { ReactComponent as ADs } from './images/ads.svg';
+export { ReactComponent as SettingsIcon } from './images/settings.svg';
+export { ReactComponent as ProfileIcon } from './images/profile.svg';
+export { ReactComponent as LogoutIcon } from './images/logout.svg';
 
 

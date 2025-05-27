@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Card } from "../../../components/card";
 import { CloseEye, OpenEye } from "../../../assets/icon";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Input from "../../../components/input";
 import Button from "../../../components/button";
@@ -11,14 +11,15 @@ import { showToast } from "../../../components/toast";
 import { ClockLoader } from "react-spinners";
 
 const ResetPassword = () => {
-  const { token } = useParams();
+const [searchParams] = useSearchParams();
+const token = searchParams.get("token");
   const navigate = useNavigate();
   const { handleSubmit, control, watch, reset } = useForm();
   const { loading, makeRequest } = useRequest(
-    `/auth/reset-password/${token}`,
+    `/auth/reset-password`,
     "POST"
   );
-  const password = watch("password");
+  const password = watch("newPassword");
   const confirmPassword = watch("confirmPassword");
 
   const [viewPassword, setViewPassword] = useState(false);
@@ -33,19 +34,19 @@ const ResetPassword = () => {
 
   const handleResetPassword = handleSubmit(async (formData) => {
     const user = {
-      email: formData.email,
-      otp: formData.otp,
       newPassword: formData.newPassword,
+      otp: token,
+      email: "sikitet935@frisbook.com"
     };
     const [response] = await makeRequest(user);
     if (response.errored) {
-      showToast(response.message || "Sign in successfully", true, {
+      showToast(response.message, true, {
         position: "top-right",
       });
       reset();
       navigate("/signin");
     } else {
-      showToast(response?.message || "Login failed", false, {
+      showToast(response?.error, false, {
         position: "top-right",
       });
     }
@@ -62,7 +63,7 @@ const ResetPassword = () => {
         {/* Password */}
         <div className="w-full">
           <Controller
-            name="password"
+            name="newPassword"
             control={control}
             rules={{
               required: "Password is required",

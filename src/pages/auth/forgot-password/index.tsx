@@ -18,13 +18,14 @@ const ForgotPassword = () => {
       email: formData.email,
     };
     const [response] = await makeRequest(user);
-    if (response.errored) {
-      showToast(response.message || "Sign in successfully", true, {
+    console.log("Forgot password response:", response);
+    if (response.status) {
+      showToast(response.message, true, {
         position: "top-right",
       });
       reset();
     } else {
-      showToast(response?.message || "Login failed", false, {
+      showToast(response?.message, false, {
         position: "top-right",
       });
     }
@@ -84,6 +85,7 @@ const ForgotPassword = () => {
           )}
         </Button>
       </form>
+      
     </Card>
   );
 };

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { showToast } from "../toast";
 
 const baseURL =
-  process.env.REACT_APP_BACKEND_URL || "https://surfads-be.onrender.com/api/v1";
+  process.env.REACT_APP_BACKEND_URL || "http://3.249.184.244/api/v1";
 let unauthorizedHandled = false;
 
 export default function useRequest(

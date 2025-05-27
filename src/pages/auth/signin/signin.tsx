@@ -25,11 +25,10 @@ const Signin = () => {
       password: formData.password,
     };
     const [response] = await makeRequest(user);
-    console.log(response.token);
-    if (response.errored) {
+    if (response) {
       localStorage.setItem("token", response?.token);
-       localStorage.setItem("user", response?.userReponse);
-      showToast(response.message || 'Sign in successfully', true, {
+      localStorage.setItem("user", response?.userReponse);
+      showToast(response.message || "Sign in successfully", true, {
         position: "top-right",
       });
       navigate("/");

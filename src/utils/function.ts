@@ -11,3 +11,12 @@ export function formatDateLong(date: Date): string {
   const formattedDate = date.toLocaleString("en-US", options).toUpperCase();
   return formattedDate.replace(",", "");
 }
+
+
+export function signOut() {
+  localStorage.removeItem("token");
+  // localStorage.removeItem("profilePhoto");
+  // localStorage.removeItem("user");
+  // localStorage.removeItem("userEmail");
+  // localStorage.removeItem("showAccountSetupWarning");
+}

@@ -14,7 +14,6 @@ import {
 import DashboardChart from "../../components/charts/dynamic-chart";
 import useRequest from "../../components/hook/use-req";
 
-
 // Define the chart data interface
 interface ChartDataPoint {
   date: string;
@@ -24,141 +23,242 @@ interface ChartDataPoint {
   impressions: number;
 }
 
+// Define metrics data structure for different time periods
+interface MetricsData {
+  users: { value: string; change: string; changeType: 'positive' | 'negative' };
+  totalLogins: { value: string; change: string; changeType: 'positive' | 'negative' };
+  bandwidth: { value: string; change: string; changeType: 'positive' | 'negative' };
+  avgSession: { value: string; change: string; changeType: 'positive' | 'negative' };
+  hotspots: { value: string; change: string; changeType: 'positive' | 'negative' };
+  locations: { value: string; change: string; changeType: 'positive' | 'negative' };
+  splashPages: { value: string; change: string; changeType: 'positive' | 'negative' };
+  campaignStats: { value: string; change: string; changeType: 'positive' | 'negative' };
+}
+
 const DashboardOverview: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Last 7 days");
-   const userToken = localStorage.getItem("token");
-     const [user, setUser] = useState<Profile | null>(null);
-    const { makeRequest: getProfile } = useRequest("/auth/user", "GET", {
-      Authorization: `Bearer ${userToken}`,
-    });
+  const [isLoading, setIsLoading] = useState(false);
+  const userToken = localStorage.getItem("token");
+  const [user, setUser] = useState<Profile | null>(null);
+  const { makeRequest: getProfile } = useRequest("/auth/user", "GET", {
+    Authorization: `Bearer ${userToken}`,
+  });
+
   const tabs = ["Today", "Last 7 days", "Last 30 days", "Custom range"];
 
-  const metrics: Metric[] = [
-    {
-      title: "Users",
-      value: "51,345",
-      change: "+12.5% vs last period",
-      changeType: "positive",
-      icon: <User />,
-      iconBg: "bg-blue-100",
-      iconColor: "text-blue-600",
-    },
-    {
-      title: "Total logins",
-      value: "83,392",
-      change: "+15.3% vs last period",
-      changeType: "positive",
-      icon: <Total />,
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
-    },
-    {
-      title: "Bandwidth",
-      value: "5TB",
-      change: "+18.3% vs last period",
-      changeType: "positive",
-      icon: <Bandwidth />,
-      iconBg: "bg-purple-100",
-      iconColor: "text-purple-600",
-    },
-    {
-      title: "Avg. Session",
-      value: "12m 45s",
-      change: "-1.1% vs last period",
-      changeType: "negative",
-      icon: <AVG />,
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
-    },
-    {
-      title: "Hotspots",
-      value: "124",
-      change: "+2% vs last period",
-      changeType: "positive",
-      icon: <Hotspot />,
-      iconBg: "bg-indigo-100",
-      iconColor: "text-indigo-600",
-    },
-    {
-      title: "Locations",
-      value: "45",
-      change: "-4% vs last period",
-      changeType: "negative",
-      icon: <Locations />,
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
-    },
-    {
-      title: "Splash pages",
-      value: "35",
-      change: "+6% vs last period",
-      changeType: "positive",
-      icon: <Splashes />,
-      iconBg: "bg-teal-100",
-      iconColor: "text-teal-600",
-    },
-    {
-      title: "Campaign stats",
-      value: "215",
-      change: "+2% vs last period",
-      changeType: "positive",
-      icon: <ADs />,
-      iconBg: "bg-orange-100",
-      iconColor: "text-orange-600",
-    },
-  ];
+  // Dynamic metrics data based on selected tab
+  const getMetricsDataByTab = (tab: string): MetricsData => {
+    const metricsMap: Record<string, MetricsData> = {
+      "Today": {
+        users: { value: "12,543", change: "+8.2% vs yesterday", changeType: "positive" },
+        totalLogins: { value: "18,392", change: "+12.1% vs yesterday", changeType: "positive" },
+        bandwidth: { value: "1.2TB", change: "+5.3% vs yesterday", changeType: "positive" },
+        avgSession: { value: "8m 32s", change: "-2.1% vs yesterday", changeType: "negative" },
+        hotspots: { value: "124", change: "0% vs yesterday", changeType: "positive" },
+        locations: { value: "45", change: "0% vs yesterday", changeType: "positive" },
+        splashPages: { value: "35", change: "+1% vs yesterday", changeType: "positive" },
+        campaignStats: { value: "89", change: "+3% vs yesterday", changeType: "positive" },
+      },
+      "Last 7 days": {
+        users: { value: "51,345", change: "+12.5% vs last period", changeType: "positive" },
+        totalLogins: { value: "83,392", change: "+15.3% vs last period", changeType: "positive" },
+        bandwidth: { value: "5TB", change: "+18.3% vs last period", changeType: "positive" },
+        avgSession: { value: "12m 45s", change: "-1.1% vs last period", changeType: "negative" },
+        hotspots: { value: "124", change: "+2% vs last period", changeType: "positive" },
+        locations: { value: "45", change: "-4% vs last period", changeType: "negative" },
+        splashPages: { value: "35", change: "+6% vs last period", changeType: "positive" },
+        campaignStats: { value: "215", change: "+2% vs last period", changeType: "positive" },
+      },
+      "Last 30 days": {
+        users: { value: "198,752", change: "+22.8% vs last period", changeType: "positive" },
+        totalLogins: { value: "342,891", change: "+18.7% vs last period", changeType: "positive" },
+        bandwidth: { value: "18.5TB", change: "+25.2% vs last period", changeType: "positive" },
+        avgSession: { value: "15m 23s", change: "+3.4% vs last period", changeType: "positive" },
+        hotspots: { value: "124", change: "+8% vs last period", changeType: "positive" },
+        locations: { value: "47", change: "+4% vs last period", changeType: "positive" },
+        splashPages: { value: "38", change: "+12% vs last period", changeType: "positive" },
+        campaignStats: { value: "892", change: "+15% vs last period", changeType: "positive" },
+      },
+      "Custom range": {
+        users: { value: "89,234", change: "+16.3% vs last period", changeType: "positive" },
+        totalLogins: { value: "156,743", change: "+14.2% vs last period", changeType: "positive" },
+        bandwidth: { value: "8.3TB", change: "+19.8% vs last period", changeType: "positive" },
+        avgSession: { value: "11m 18s", change: "-0.5% vs last period", changeType: "negative" },
+        hotspots: { value: "124", change: "+5% vs last period", changeType: "positive" },
+        locations: { value: "46", change: "+2% vs last period", changeType: "positive" },
+        splashPages: { value: "36", change: "+8% vs last period", changeType: "positive" },
+        campaignStats: { value: "456", change: "+7% vs last period", changeType: "positive" },
+      },
+    };
 
-  // Generate sample chart data based on active tab
+    return metricsMap[tab] || metricsMap["Last 7 days"];
+  };
+
+  // Generate metrics based on active tab
+  const generateMetrics = (tab: string): Metric[] => {
+    const data = getMetricsDataByTab(tab);
+    
+    return [
+      {
+        title: "Users",
+        value: data.users.value,
+        change: data.users.change,
+        changeType: data.users.changeType,
+        icon: <User />,
+        iconBg: "bg-blue-100",
+        iconColor: "text-blue-600",
+      },
+      {
+        title: "Total logins",
+        value: data.totalLogins.value,
+        change: data.totalLogins.change,
+        changeType: data.totalLogins.changeType,
+        icon: <Total />,
+        iconBg: "bg-green-100",
+        iconColor: "text-green-600",
+      },
+      {
+        title: "Bandwidth",
+        value: data.bandwidth.value,
+        change: data.bandwidth.change,
+        changeType: data.bandwidth.changeType,
+        icon: <Bandwidth />,
+        iconBg: "bg-purple-100",
+        iconColor: "text-purple-600",
+      },
+      {
+        title: "Avg. Session",
+        value: data.avgSession.value,
+        change: data.avgSession.change,
+        changeType: data.avgSession.changeType,
+        icon: <AVG />,
+        iconBg: "bg-yellow-100",
+        iconColor: "text-yellow-600",
+      },
+      {
+        title: "Hotspots",
+        value: data.hotspots.value,
+        change: data.hotspots.change,
+        changeType: data.hotspots.changeType,
+        icon: <Hotspot />,
+        iconBg: "bg-indigo-100",
+        iconColor: "text-indigo-600",
+      },
+      {
+        title: "Locations",
+        value: data.locations.value,
+        change: data.locations.change,
+        changeType: data.locations.changeType,
+        icon: <Locations />,
+        iconBg: "bg-red-100",
+        iconColor: "text-red-600",
+      },
+      {
+        title: "Splash pages",
+        value: data.splashPages.value,
+        change: data.splashPages.change,
+        changeType: data.splashPages.changeType,
+        icon: <Splashes />,
+        iconBg: "bg-teal-100",
+        iconColor: "text-teal-600",
+      },
+      {
+        title: "Campaign stats",
+        value: data.campaignStats.value,
+        change: data.campaignStats.change,
+        changeType: data.campaignStats.changeType,
+        icon: <ADs />,
+        iconBg: "bg-orange-100",
+        iconColor: "text-orange-600",
+      },
+    ];
+  };
+
+  // Generate chart data with more realistic patterns based on time range
   const generateChartData = (timeRange: string): ChartDataPoint[] => {
     const now = new Date();
     let days = 7;
+    let baseMultiplier = 1;
     
     switch (timeRange) {
       case "Today":
-        days = 1;
+        days = 24; // 24 hours for today
+        baseMultiplier = 0.2;
         break;
       case "Last 7 days":
         days = 7;
+        baseMultiplier = 1;
         break;
       case "Last 30 days":
         days = 30;
+        baseMultiplier = 2.5;
+        break;
+      case "Custom range":
+        days = 14;
+        baseMultiplier = 1.8;
         break;
       default:
         days = 7;
+        baseMultiplier = 1;
     }
 
     return Array.from({ length: days }, (_, i) => {
-      const date = new Date(now.getTime() - (days - 1 - i) * 24 * 60 * 60 * 1000);
-      const dateStr = timeRange === "Today" 
-        ? date.toLocaleTimeString('en-US', { 
-            hour: '2-digit', 
-            minute: '2-digit',
-            hour12: false 
-          })
-        : date.toLocaleDateString('en-US', { 
-            month: 'short', 
-            day: 'numeric' 
-          });
+      let date: Date;
+      let dateStr: string;
+      
+      if (timeRange === "Today") {
+        // For today, show hourly data
+        date = new Date(now.getTime() - (days - 1 - i) * 60 * 60 * 1000);
+        dateStr = date.toLocaleTimeString('en-US', { 
+          hour: '2-digit', 
+          minute: '2-digit',
+          hour12: false 
+        });
+      } else {
+        // For other ranges, show daily data
+        date = new Date(now.getTime() - (days - 1 - i) * 24 * 60 * 60 * 1000);
+        dateStr = date.toLocaleDateString('en-US', { 
+          month: 'short', 
+          day: 'numeric' 
+        });
+      }
+      
+      // Create more realistic data patterns
+      const dayOfWeek = date.getDay();
+      const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+      const weekendMultiplier = isWeekend ? 0.7 : 1;
       
       return {
         date: dateStr,
-        users: Math.floor(Math.random() * 500) + 100, // Bar chart data (lower values)
-        sessions: Math.floor(Math.random() * 40) + 20, // Orange line
-        bandwidth: Math.floor(Math.random() * 30) + 15, // Green line  
-        impressions: Math.floor(Math.random() * 25) + 10, // Blue line
+        users: Math.floor((Math.random() * 500 + 200) * baseMultiplier * weekendMultiplier),
+        sessions: Math.floor((Math.random() * 40 + 30) * baseMultiplier * weekendMultiplier),
+        bandwidth: Math.floor((Math.random() * 30 + 25) * baseMultiplier * weekendMultiplier),
+        impressions: Math.floor((Math.random() * 25 + 15) * baseMultiplier * weekendMultiplier),
       };
     });
   };
 
+  // Handle tab change with loading state
+  const handleTabChange = async (tab: string) => {
+    setIsLoading(true);
+    setActiveTab(tab);
+    
+    // Simulate API call delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+    
+    setIsLoading(false);
+  };
+
+  const metrics = generateMetrics(activeTab);
   const chartData = generateChartData(activeTab);
 
-    useEffect(() => {
-      const fetchData = async () => {
-        const [response] = await getProfile();
-        setUser(response?.data);
-      };
-      fetchData();
-    }, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      const [response] = await getProfile();
+      setUser(response?.data);
+    };
+    fetchData();
+  }, []);
 
   return (
     <div className="mx-6 my-6">
@@ -190,25 +290,43 @@ const DashboardOverview: React.FC = () => {
         {tabs.map((tab) => (
           <button
             key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-4 text-sm rounded-lg transition-colors flex-shrink-0 ${
+            onClick={() => handleTabChange(tab)}
+            disabled={isLoading}
+            className={`px-4 text-sm rounded-lg transition-colors flex-shrink-0 relative ${
               activeTab === tab
                 ? "bg-[#FFFFFF] text-[#1F2937]"
                 : "text-[#4F46E5] hover:text-gray-900 hover:bg-gray-100"
-            }`}
+            } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             {tab}
+            {isLoading && activeTab === tab && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-4 h-4 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+              </div>
+            )}
           </button>
         ))}
       </div>
 
-      <Metrics metrics={metrics} />
-      
-      <DashboardChart 
-        data={chartData}
-        title="Summary statistics"
-        height={400}
-      />
+      {/* Loading overlay for metrics */}
+      <div className="relative">
+        {isLoading && (
+          <div className="absolute inset-0 bg-white/50 backdrop-blur-sm z-10 flex items-center justify-center">
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-sm text-gray-600">Updating data...</span>
+            </div>
+          </div>
+        )}
+        
+        <Metrics metrics={metrics} />
+        
+        <DashboardChart 
+          data={chartData}
+          title={`Summary statistics - ${activeTab}`}
+          height={400}
+        />
+      </div>
     </div>
   );
 };

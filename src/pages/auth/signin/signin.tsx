@@ -25,7 +25,7 @@ const Signin = () => {
       password: formData.password,
     };
     const [response] = await makeRequest(user);
-    if (response) {
+    if (response.status) {
       localStorage.setItem("token", response?.token);
       localStorage.setItem("user", response?.userReponse);
       showToast(response.message || "Sign in successfully", true, {

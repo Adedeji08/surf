@@ -14,5 +14,8 @@ export { ReactComponent as ADs } from './images/ads.svg';
 export { ReactComponent as SettingsIcon } from './images/settings.svg';
 export { ReactComponent as ProfileIcon } from './images/profile.svg';
 export { ReactComponent as LogoutIcon } from './images/logout.svg';
+export { ReactComponent as CampaingnsIcon } from './images/campaigns.svg';
+export { ReactComponent as EyeIcon } from './images/eye.svg';
+export { ReactComponent as RateIcon } from './images/rate.svg';
 
 

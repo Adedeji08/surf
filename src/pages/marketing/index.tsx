@@ -1,4 +1,5 @@
 import React from "react";
+import Marketing from "./marketing";
 
 const MarketingDashboard = () => {
   return (
@@ -16,7 +17,7 @@ const MarketingDashboard = () => {
         </button>
       </div>
 
-      {/* <Metrics metrics={metrics} /> */}
+      <Marketing />
     </div>
   );
 };

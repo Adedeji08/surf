@@ -1,16 +1,25 @@
 import React, { useState } from "react";
 import { Card } from "../../../components/card";
-import { BackIcon, CloseEye, GoogleIcon, OpenEye } from "../../../assets/icon";
-import { Link, useParams } from "react-router-dom";
+import { CloseEye, OpenEye } from "../../../assets/icon";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Input from "../../../components/input";
 import Button from "../../../components/button";
 import PasswordCriteria from "../../../components/signup/password-criteria";
+import useRequest from "../../../components/hook/use-req";
+import { showToast } from "../../../components/toast";
+import { ClockLoader } from "react-spinners";
 
 const ResetPassword = () => {
-    const { id } = useParams();
-  const { handleSubmit, control, watch, setValue } = useForm();
-  const password = watch("password");
+const [searchParams] = useSearchParams();
+const token = searchParams.get("token");
+  const navigate = useNavigate();
+  const { handleSubmit, control, watch, reset } = useForm();
+  const { loading, makeRequest } = useRequest(
+    `/auth/reset-password`,
+    "POST"
+  );
+  const password = watch("newPassword");
   const confirmPassword = watch("confirmPassword");
 
   const [viewPassword, setViewPassword] = useState(false);
@@ -22,19 +31,39 @@ const ResetPassword = () => {
   const handleMouseDownPassword = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
   };
-  const onSubmit = (data: any) => {
-    console.log(data);
-  };
+
+  const handleResetPassword = handleSubmit(async (formData) => {
+    const user = {
+      newPassword: formData.newPassword,
+      otp: token,
+      email: "sikitet935@frisbook.com"
+    };
+    const [response] = await makeRequest(user);
+    if (response.errored) {
+      showToast(response.message, true, {
+        position: "top-right",
+      });
+      reset();
+      navigate("/signin");
+    } else {
+      showToast(response?.error, false, {
+        position: "top-right",
+      });
+    }
+  });
   return (
     <Card
       title="Reset Password"
       subtitle="Update your password to regain access"
     >
-      <form className="flex flex-col gap-4 md:gap-6 mb-5">
+      <form
+        className="flex flex-col gap-4 md:gap-6 mb-5"
+        onSubmit={handleResetPassword}
+      >
         {/* Password */}
         <div className="w-full">
           <Controller
-            name="password"
+            name="newPassword"
             control={control}
             rules={{
               required: "Password is required",
@@ -113,7 +142,11 @@ const ResetPassword = () => {
           className="w-full mt-5"
           type="submit"
         >
-          Reset
+          {loading ? (
+            <ClockLoader color="#ffffff" loading={loading} size={20} />
+          ) : (
+            "Reset"
+          )}
         </Button>
       </form>
     </Card>

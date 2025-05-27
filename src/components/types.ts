@@ -1,0 +1,25 @@
+export interface Metric  {
+  title: string;
+  value: string;
+  change: string;
+  changeType: "positive" | "negative";
+  icon?: React.ReactNode;
+  iconBg: string;
+  iconColor: string; 
+};
+
+export interface Profile {
+  id: string;
+  firstname: string;
+  lastname: string;
+  fullname: string;
+  email: string;
+  phone: string;
+  company_id: string;
+  company_name: string;
+  role_id: string;
+  role_name: string;
+  created_at: string; // ISO date string
+  is_admin_verified: boolean;
+}
+

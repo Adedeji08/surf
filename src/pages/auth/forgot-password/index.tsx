@@ -1,13 +1,35 @@
-import React, { useState } from "react";
+import React from "react";
 import { Card } from "../../../components/card";
-import { BackIcon, CloseEye, GoogleIcon, OpenEye } from "../../../assets/icon";
+import { BackIcon } from "../../../assets/icon";
 import { Link } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import Input from "../../../components/input";
 import Button from "../../../components/button";
+import { showToast } from "../../../components/toast";
+import useRequest from "../../../components/hook/use-req";
+import { ClockLoader } from "react-spinners";
 
 const ForgotPassword = () => {
-  const { handleSubmit, control, watch, setValue } = useForm();
+  const { handleSubmit, control, reset } = useForm();
+  const { loading, makeRequest } = useRequest("/auth/forgot-password", "POST");
+
+  const handleForgotPassword = handleSubmit(async (formData) => {
+    const user = {
+      email: formData.email,
+    };
+    const [response] = await makeRequest(user);
+    console.log("Forgot password response:", response);
+    if (response.status) {
+      showToast(response.message, true, {
+        position: "top-right",
+      });
+      reset();
+    } else {
+      showToast(response?.message, false, {
+        position: "top-right",
+      });
+    }
+  });
 
   return (
     <Card>
@@ -25,7 +47,7 @@ const ForgotPassword = () => {
         Please provide your email address, and we will send you a link to
         recover your account.
       </p>
-      <form>
+      <form onSubmit={handleForgotPassword}>
         <Controller
           name="email"
           control={control}
@@ -56,9 +78,14 @@ const ForgotPassword = () => {
           className="w-full mt-5"
           type="submit"
         >
-          Continue
+          {loading ? (
+            <ClockLoader color="#ffffff" loading={loading} size={20} />
+          ) : (
+            "Continue"
+          )}
         </Button>
       </form>
+      
     </Card>
   );
 };

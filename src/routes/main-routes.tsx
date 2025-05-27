@@ -1,6 +1,7 @@
 
 import Mainlayout from "../components/layout";
 import DashboardOverview from "../pages/dashboard";
+import MarketingDashboard from "../pages/marketing";
 import AuthGuard from "../utils/route-gaurd/auth-guard";
 
 
@@ -57,6 +58,7 @@ const MainRoutes = [
     ),
     children: [
        { path: "/", element: <DashboardOverview /> },
+        { path: "/marketing", element: <MarketingDashboard /> },
     //   { path: "create-link", element: <CreateLink /> },
 
     //   {

@@ -57,7 +57,7 @@ const Menu: React.FC = () => {
       label: "Dashboard",
     },
     {
-      to: "/#marketing",
+      to: "/marketing",
       icon: <TrendingUp size={20} />,
       label: "Marketing",
     },

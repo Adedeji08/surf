@@ -80,7 +80,7 @@ const DashboardLayout = () => {
       [
         "",
         "dashboard",
-        "Withdrawals",
+        "marketing",
         "Analytics",
         "Mediation Center",
         // "account",

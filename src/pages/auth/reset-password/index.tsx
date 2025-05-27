@@ -11,16 +11,15 @@ import { showToast } from "../../../components/toast";
 import { ClockLoader } from "react-spinners";
 
 const ResetPassword = () => {
-const [searchParams] = useSearchParams();
-const token = searchParams.get("token");
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get("token");
   const navigate = useNavigate();
   const { handleSubmit, control, watch, reset } = useForm();
-  const { loading, makeRequest } = useRequest(
-    `/auth/reset-password`,
-    "POST"
-  );
+  const { loading, makeRequest } = useRequest(`/auth/reset-password`, "POST", {
+    Authorization: `Bearer ${token}`,
+  });
+
   const password = watch("newPassword");
-  const confirmPassword = watch("confirmPassword");
 
   const [viewPassword, setViewPassword] = useState(false);
   const [confirmViewPassword, setConfirmViewPassword] = useState(false);
@@ -35,11 +34,9 @@ const token = searchParams.get("token");
   const handleResetPassword = handleSubmit(async (formData) => {
     const user = {
       newPassword: formData.newPassword,
-      otp: token,
-      email: "sikitet935@frisbook.com"
     };
     const [response] = await makeRequest(user);
-    if (response.errored) {
+    if (response.status) {
       showToast(response.message, true, {
         position: "top-right",
       });

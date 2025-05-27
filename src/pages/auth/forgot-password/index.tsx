@@ -18,7 +18,6 @@ const ForgotPassword = () => {
       email: formData.email,
     };
     const [response] = await makeRequest(user);
-    console.log("Forgot password response:", response);
     if (response.status) {
       showToast(response.message, true, {
         position: "top-right",
@@ -85,7 +84,6 @@ const ForgotPassword = () => {
           )}
         </Button>
       </form>
-      
     </Card>
   );
 };

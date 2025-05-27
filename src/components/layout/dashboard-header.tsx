@@ -9,7 +9,6 @@ interface UserProfile {
   user: Profile | null;
 }
 const DashBoardsHeader = ({ user }: UserProfile) => {
-  console.log("userddl,", user);
   const [notificationModal, setNotificationModal] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);

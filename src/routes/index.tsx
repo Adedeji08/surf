@@ -11,7 +11,7 @@ export default function ThemeRoutes() {
   return useRoutes([
     ...MainRoutes,
     { path: "/signup", element: <SignUp /> },
-    { path: "/", element: <Signin /> },
+    { path: "/signin", element: <Signin /> },
     { path: "/forgot-password", element: <ForgotPassword /> },
     { path: "/reset-password", element: <ResetPassword /> },
   ]);

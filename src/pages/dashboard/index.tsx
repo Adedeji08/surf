@@ -13,6 +13,7 @@ import {
 } from "../../assets/icon";
 import DashboardChart from "../../components/charts/dynamic-chart";
 import useRequest from "../../components/hook/use-req";
+import { useSearchParams } from "react-router-dom";
 
 // Define the chart data interface
 interface ChartDataPoint {
@@ -38,7 +39,9 @@ interface MetricsData {
 const DashboardOverview: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Last 7 days");
   const [isLoading, setIsLoading] = useState(false);
-  const userToken = localStorage.getItem("token");
+ const userToken = localStorage.getItem("token");
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get("token");
   const [user, setUser] = useState<Profile | null>(null);
   const { makeRequest: getProfile } = useRequest("/auth/user", "GET", {
     Authorization: `Bearer ${userToken}`,

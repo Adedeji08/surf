@@ -59,37 +59,7 @@ const MainRoutes = [
     children: [
        { path: "/", element: <DashboardOverview /> },
         { path: "/marketing", element: <MarketingDashboard /> },
-    //   { path: "create-link", element: <CreateLink /> },
-
-    //   {
-    //     path: routeConfig.overview.path,
-    //     element: <DashboardOverview />,
-    //     handle: { title: routeConfig.overview?.title },
-    //   },
-    //   {
-    //     path: routeConfig.orders.path,
-    //     element: <OrderDashboard />,
-    //     handle: { title: routeConfig.orders?.title },
-    //   },
-    //   {
-    //     path: routeConfig.withdrawals.path,
-    //     element: <Withdrawals />,
-    //     handle: { title: routeConfig.withdrawals?.title },
-    //   },
-    //   {
-    //     path: routeConfig.withdrawalDetails.path,
-    //     element: <Details />,
-    //   },
-    //   {
-    //     path: routeConfig.analytics.path,
-    //     element: <Analytics />,
-    //     handle: { title: routeConfig.analytics?.title },
-    //   },
-    //   {
-    //     path: "account",
-    //     element: <Settings />,
-    //     handle: { title: "Account Settings" },
-    //   },
+    
     ],
   },
 ];

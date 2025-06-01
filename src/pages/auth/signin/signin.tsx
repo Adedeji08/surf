@@ -24,10 +24,24 @@ const Signin = () => {
       email: formData.email,
       password: formData.password,
     };
+
     const [response] = await makeRequest(user);
+
     if (response.status) {
-      localStorage.setItem("token", response?.token);
-      localStorage.setItem("user", response?.userReponse);
+      if (!response.userResponse?.is_admin_verified) {
+        showToast(
+          response?.message ||
+            "Your account has not been verified by an admin. Contact your admin for access",
+          false,
+          {
+            position: "top-right",
+          }
+        );
+        return;
+      }
+
+      localStorage.setItem("token", response.token);
+      localStorage.setItem("user", JSON.stringify(response.userResponse));
       showToast(response.message || "Sign in successfully", true, {
         position: "top-right",
       });

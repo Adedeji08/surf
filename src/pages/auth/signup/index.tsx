@@ -37,7 +37,7 @@ const SignUp = () => {
       });
       navigate("/signin");
     } else {
-      showToast(response?.message || "sign up failed", false, {
+      showToast(response?.error || "sign up failed", false, {
         position: "top-right",
       });
     }

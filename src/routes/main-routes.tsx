@@ -1,9 +1,8 @@
-
 import Mainlayout from "../components/layout";
 import DashboardOverview from "../pages/dashboard";
 import MarketingDashboard from "../pages/marketing";
+import CreateCampaign from "../pages/marketing/campaigns";
 import AuthGuard from "../utils/route-gaurd/auth-guard";
-
 
 interface RouteConfig {
   path: string;
@@ -45,8 +44,6 @@ export const routeConfig: RouteConfigMap = {
   },
 };
 
-
-
 // =======|| MAIN ROUTING ||========= //
 const MainRoutes = [
   {
@@ -57,9 +54,9 @@ const MainRoutes = [
       </AuthGuard>
     ),
     children: [
-       { path: "/", element: <DashboardOverview /> },
-        { path: "/marketing", element: <MarketingDashboard /> },
-    
+      { path: "/", element: <DashboardOverview /> },
+      { path: "/marketing", element: <MarketingDashboard /> },
+      { path: "/create-campaign", element: <CreateCampaign /> },
     ],
   },
 ];

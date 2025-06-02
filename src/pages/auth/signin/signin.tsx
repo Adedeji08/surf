@@ -78,7 +78,7 @@ const Signin = () => {
               className="w-full mt-2"
               error={fieldState?.error?.message}
               onChange={field.onChange}
-              autoComplete="off"
+             
             />
           )}
         />
@@ -97,7 +97,7 @@ const Signin = () => {
                 value={field.value}
                 className="w-full mt-4"
                 onChange={field.onChange}
-                autoComplete="off"
+               
               />
               <button
                 onClick={handleShowPassword}

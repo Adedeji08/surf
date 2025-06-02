@@ -11,7 +11,7 @@ const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
   const [hasShownToast, setHasShownToast] = useState(false);
 
   useEffect(() => {
-    if (isLoggedIn === null && !hasShownToast) {
+    if (!isLoggedIn === null && !hasShownToast) {
       navigate("/signin", { replace: true });
       setHasShownToast(true);
     }

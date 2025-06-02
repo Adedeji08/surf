@@ -18,8 +18,7 @@ const MarketingDashboard = () => {
       </div>
 
       <Marketing />
-    </div>
-  );
+    </div>  );
 };
 
 export default MarketingDashboard;

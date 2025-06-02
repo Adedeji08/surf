@@ -24,7 +24,7 @@ const ForgotPassword = () => {
       });
       reset();
     } else {
-      showToast(response?.message, false, {
+      showToast(response?.error, false, {
         position: "top-right",
       });
     }

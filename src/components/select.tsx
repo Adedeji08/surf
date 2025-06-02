@@ -56,7 +56,7 @@ export default function Select({
     : selectedLabel;
 
   return (
-    <div className={`relative flex flex-col gap-2 md:gap-3 ${className}`}>
+    <div className={`relative flex flex-col gap-2  ${className}`}>
       <Subtitle>{label}</Subtitle>
 
       <div className="relative">

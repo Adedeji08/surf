@@ -23,3 +23,23 @@ export interface Profile {
   is_admin_verified: boolean;
 }
 
+export interface CampaignData {
+  gender: 'all' | 'male' | 'female';
+  ageFrom: number;
+  ageTo: number;
+  interests: string[];
+  
+  // Campaign Details
+  campaignName: string;
+  advertiser: string;
+  startDate: string;
+  endDate: string;
+  limitType: string;
+}
+
+export interface InterestOption {
+  id: string;
+  label: string;
+  selected: boolean;
+}
+

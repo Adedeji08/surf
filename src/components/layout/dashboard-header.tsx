@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useLocation, matchPath, useNavigate } from "react-router-dom";
 import { Bell, Search, ChevronDown } from "lucide-react";
-import { routeConfig } from "../../routes/main-routes";
 import { signOut } from "../../utils/function";
 import { LogoutIcon, ProfileIcon, SettingsIcon } from "../../assets/icon";
 import { Profile } from "../types";
@@ -14,18 +13,6 @@ const DashBoardsHeader = ({ user }: UserProfile) => {
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-
-  const getCurrentTitle = () => {
-    const currentPath = location.pathname;
-    for (let routeKey in routeConfig) {
-      const route = routeConfig[routeKey];
-      const match = matchPath(route.path, currentPath);
-      if (match) {
-        return route.title || "Dashboard";
-      }
-    }
-    return "Dashboard";
-  };
 
   const closeNotificationModal = () => setNotificationModal(false);
   const openNotificationModal = () => setNotificationModal(true);

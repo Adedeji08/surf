@@ -142,7 +142,7 @@ const AudienceTargeting: React.FC<AudienceTargetingProps> = ({
               <p className="text-sm text-gray-600">Potential Audience</p>
             </div>
             <div className="text-3xl mt-2 font-bold text-[#1F2937]">
-              {potentialAudience.toLocaleString()}
+              {potentialAudience?.toLocaleString()}
             </div>
           </div>
           <hr />

@@ -3,6 +3,7 @@ import { CampaignData } from "../../../components/types";
 import AudienceTargeting from "../../../components/marketing/campaign/audience-target";
 import CampaignDetails from "../../../components/marketing/campaign/campaign-details";
 import AdManagement from "../../../components/marketing/campaign/ad-management";
+import WifiLocation from "../../../components/marketing/campaign/wifi-location";
 
 const CreateCampaign: React.FC = () => {
   const [campaignData, setCampaignData] = useState<CampaignData>({
@@ -103,12 +104,7 @@ const CreateCampaign: React.FC = () => {
           onInputChange={handleInputChange}
         />
 
-        <AdManagement
-          onImageAdClick={() => console.log("Image ad clicked")}
-          onVideoAdClick={() => console.log("Video ad clicked")}
-          onAppAdClick={() => console.log("App ad clicked")}
-          onImportAdClick={() => console.log("Import ad clicked")}
-        />
+        <WifiLocation />
       </div>
     </div>
   );

@@ -8,8 +8,8 @@ export function formatDateLong(date: Date): string {
     hour12: true,
   };
 
-  const formattedDate = date.toLocaleString("en-US", options).toUpperCase();
-  return formattedDate.replace(",", "");
+  const formattedDate = date?.toLocaleString("en-US", options).toUpperCase();
+  return formattedDate?.replace(",", "");
 }
 
 

@@ -43,3 +43,13 @@ export interface InterestOption {
   selected: boolean;
 }
 
+export interface CampaignData {
+  _id?: string;
+  campaignName: string;
+  location?: string;
+  ads?: number;
+  performance?: string;
+  dateRange?: string;
+  status?: 'Active' | 'Scheduled' | 'Completed' | 'Paused';
+}
+

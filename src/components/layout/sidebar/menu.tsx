@@ -97,7 +97,7 @@ const Menu: React.FC = () => {
       {/* Other menu items */}
       <MenuItem to="/#users" icon={<Users size={20} />} label="Users" />
       <MenuItem
-        to="/#locations"
+        to="/location"
         icon={<Wifi size={20} />}
         label="Wi-Fi locations"
       />

@@ -3,26 +3,38 @@ import { useParams } from "react-router-dom";
 import { EditCampaignData } from "../../../components/types";
 import { CampaignHeader } from "../../../components/marketing/campaign/edit-campaign/header";
 import { MetricCard } from "../../../components/marketing/campaign/edit-campaign/metric";
-import { AlertCard, CampaignDetails1 } from "../../../components/marketing/campaign/edit-campaign/alert";
+import {
+  AlertCard,
+  CampaignDetails1,
+} from "../../../components/marketing/campaign/edit-campaign/alert";
 import { AdsPerformance } from "../../../components/marketing/campaign/edit-campaign/ads-performance";
-import {  Users, Calendar, Target, Clock, MapPin, Zap, CheckCircle } from 'lucide-react';
+import {
+  Users,
+  Calendar,
+  Target,
+  Clock,
+  MapPin,
+  Zap,
+  CheckCircle,
+} from "lucide-react";
+import Sales from "../../../components/marketing/campaign/edit-campaign/sales-chart";
 
 const EditCampaign = () => {
- const campaignData: EditCampaignData = {
+  const campaignData: EditCampaignData = {
     name: "Hotel Lobby Exclusive Campaign",
     status: "Active",
     daysRemaining: 4,
     impressions: 225000,
     performance: 0.8,
     conversionRate: 5.56,
-    avgEngagementTime: 4.5
+    avgEngagementTime: 4.5,
   };
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-7xl mx-auto">
         <CampaignHeader campaignName={campaignData.name} />
-        
+
         {/* Metrics Row */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <MetricCard
@@ -78,13 +90,17 @@ const EditCampaign = () => {
         </div>
 
         {/* Details and Performance Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <CampaignDetails1/>
+        <div className="grid  gap-8">
+          <CampaignDetails1 />
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-7">
           <AdsPerformance />
+          <Sales />
         </div>
       </div>
     </div>
-  )
+  );
 };
 
 export default EditCampaign;

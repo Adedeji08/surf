@@ -34,9 +34,10 @@ export interface CampaignData {
           name="location"
           options={[
             { value: "all", label: "All Locations" },
-            { value: "location1", label: "Location 1" },
-            { value: "location2", label: "Location 2" },
-            { value: "location3", label: "Location 3" },
+            { value: "location1", label: "Abuja" },
+            { value: "location2", label: "Lagos" },
+            { value: "location3", label: "Oyo" },
+             { value: "location3", label: "Rivers" },
           ]}
           value="all"
           onChange={() => {}}

@@ -15,7 +15,7 @@ interface InputProps {
   placeholder?: string;
   className?: string;
   type?: HTMLInputTypeAttribute;
-  onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  onChange?: any;
   onPaste?: (event: ClipboardEvent<HTMLInputElement>) => void;
   name?: string;
   value?: string | number;
@@ -23,7 +23,7 @@ interface InputProps {
   readOnly?: boolean;
   variant?: "primary" | "secondary";
   placeholderPosition?: "left" | "center";
-  ref?: any;
+  ref?: any; 
   //   icon?: IconName;
   useOCRFont?: boolean;
   autoComplete?: string;

@@ -3,21 +3,17 @@ import Select from "../../components/select";
 import { CampaingnsIcon, EyeIcon, RateIcon } from "../../assets/icon";
 import MarketingTable from "./marketing-table";
 
-interface MarketingData {
-  _id: string;
-  contactName: string;
-  businessName: string;
-  email: string;
-  contactNumber: string;
-  accountType: string;
-  totalOrders: number;
-  totalSpent: number;
-  createdAt: string;
-  isActive: boolean;
+export interface CampaignData {
+  _id?: string;
+  campaignName: string;
+  location?: string;
+  ads?: number;
+  performance?: string;
+  dateRange?: string;
+  status?: 'Active' | 'Scheduled' | 'Completed' | 'Paused';
 }
 
-const Marketing = () => {
-    const [marketData, setMarketData] = React.useState<MarketingData[]>([]);
+  const Marketing: React.FC<{data: CampaignData[]}> = ({ data }) => {
   return (
     <div>
       <div className="flex gap-4 mb-6">
@@ -149,7 +145,7 @@ const Marketing = () => {
         </div>
       </div>
 
-      <MarketingTable data={marketData} />
+      <MarketingTable data={data} />
     </div>
   );
 };

@@ -2,6 +2,7 @@ import React from "react";
 import Select from "../../select";
 import { CampaignData } from "../../types";
 import Input from "../../input";
+import AdManagement from "./ad-management";
 
 interface CampaignDetailsProps {
   data: Pick<
@@ -99,8 +100,14 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
             onChange={(value) => onInputChange("limitType", value)}
           />
         </div>
-
       </div>
+
+      <AdManagement
+        onImageAdClick={() => console.log("Image ad clicked")}
+        onVideoAdClick={() => console.log("Video ad clicked")}
+        onAppAdClick={() => console.log("App ad clicked")}
+        onImportAdClick={() => console.log("Import ad clicked")}
+      />
     </div>
   );
 };

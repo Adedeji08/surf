@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useLocation, matchPath, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Bell, Search, ChevronDown } from "lucide-react";
 import { signOut } from "../../utils/function";
 import { LogoutIcon, ProfileIcon, SettingsIcon } from "../../assets/icon";
@@ -11,7 +11,6 @@ const DashBoardsHeader = ({ user }: UserProfile) => {
   const [notificationModal, setNotificationModal] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
-  const location = useLocation();
   const navigate = useNavigate();
 
   const closeNotificationModal = () => setNotificationModal(false);

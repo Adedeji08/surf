@@ -1,5 +1,7 @@
 import Mainlayout from "../components/layout";
 import DashboardOverview from "../pages/dashboard";
+import LocationDashboard from "../pages/location";
+import CreateWifiLocation from "../pages/location/create-location";
 import MarketingDashboard from "../pages/marketing";
 import CreateCampaign from "../pages/marketing/campaigns";
 import EditCampaign from "../pages/marketing/edit-campaign";
@@ -58,7 +60,9 @@ const MainRoutes = [
       { path: "/", element: <DashboardOverview /> },
       { path: "/marketing", element: <MarketingDashboard /> },
       { path: "/create-campaign", element: <CreateCampaign /> },
-       { path: "/campaign/:id", element: <EditCampaign /> },
+       { path: "/create-location", element: <CreateWifiLocation /> },
+      { path: "/campaign/:id", element: <EditCampaign /> },
+      { path: "/location", element: <LocationDashboard /> },
     ],
   },
 ];

@@ -1,48 +1,102 @@
-import React from 'react'
-
+import React from "react";
 
 export const AdsPerformance: React.FC = () => (
   <div className="bg-white rounded-xl border border-gray-200 p-6">
     <div className="flex items-center justify-between mb-6">
-      <h3 className="text-lg font-semibold text-gray-900">Ads performance details</h3>
+      <h3 className="text-lg font-semibold text-gray-900">Ads</h3>
       <select className="px-3 py-2 border border-gray-300 rounded-lg text-sm">
         <option>Last 7 days</option>
         <option>Last 30 days</option>
         <option>Last 3 months</option>
       </select>
     </div>
-    
-    <div className="mb-4">
-      <div className="flex items-center gap-2 mb-3">
-        <div className="w-3 h-3 bg-purple-500 rounded"></div>
-        <span className="text-sm font-medium">Video</span>
+
+    {/* Video Ad Section */}
+    <div className="bg-[#F0F9FF] rounded-lg p-4 mb-4">
+      <div className="flex items-center gap-2 mb-4">
+        <svg
+          width="71"
+          height="24"
+          viewBox="0 0 71 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect width="71" height="24" rx="12" fill="#F3E8FF" />
+          <path
+            d="M10.6666 17.3327C10.2999 17.3327 9.98603 17.2021 9.72492 16.941C9.46381 16.6799 9.33325 16.366 9.33325 15.9993V7.99935C9.33325 7.63268 9.46381 7.31879 9.72492 7.05768C9.98603 6.79657 10.2999 6.66602 10.6666 6.66602H18.6666C19.0333 6.66602 19.3471 6.79657 19.6083 7.05768C19.8694 7.31879 19.9999 7.63268 19.9999 7.99935V10.9993L22.0999 8.89935C22.211 8.78824 22.3333 8.76046 22.4666 8.81602C22.5999 8.87157 22.6666 8.97713 22.6666 9.13268V14.866C22.6666 15.0216 22.5999 15.1271 22.4666 15.1827C22.3333 15.2382 22.211 15.2105 22.0999 15.0993L19.9999 12.9993V15.9993C19.9999 16.366 19.8694 16.6799 19.6083 16.941C19.3471 17.2021 19.0333 17.3327 18.6666 17.3327H10.6666ZM10.6666 15.9993H18.6666V7.99935H10.6666V15.9993Z"
+            fill="#9333EA"
+          />
+          <path
+            d="M33.827 17L30.935 8.36H32.045L34.559 15.866L37.097 8.36H38.207L35.315 17H33.827ZM38.9952 9.374V8.27H40.0632V9.374H38.9952ZM38.9952 17V10.52H40.0632V17H38.9952ZM44.4074 17.18C43.8034 17.18 43.2854 17.03 42.8534 16.73C42.4214 16.426 42.0874 16.016 41.8514 15.5C41.6194 14.984 41.5034 14.402 41.5034 13.754C41.5034 13.106 41.6194 12.524 41.8514 12.008C42.0874 11.492 42.4214 11.086 42.8534 10.79C43.2854 10.49 43.8014 10.34 44.4014 10.34C45.0134 10.34 45.5274 10.488 45.9434 10.784C46.3594 11.08 46.6734 11.486 46.8854 12.002C47.1014 12.518 47.2094 13.102 47.2094 13.754C47.2094 14.398 47.1014 14.98 46.8854 15.5C46.6734 16.016 46.3594 16.426 45.9434 16.73C45.5274 17.03 45.0154 17.18 44.4074 17.18ZM44.5394 16.202C44.9754 16.202 45.3334 16.098 45.6134 15.89C45.8934 15.678 46.0994 15.388 46.2314 15.02C46.3674 14.648 46.4354 14.226 46.4354 13.754C46.4354 13.274 46.3674 12.852 46.2314 12.488C46.0994 12.12 45.8954 11.834 45.6194 11.63C45.3434 11.422 44.9934 11.318 44.5694 11.318C44.1294 11.318 43.7654 11.426 43.4774 11.642C43.1934 11.858 42.9814 12.15 42.8414 12.518C42.7054 12.886 42.6374 13.298 42.6374 13.754C42.6374 14.214 42.7074 14.63 42.8474 15.002C42.9874 15.37 43.1974 15.662 43.4774 15.878C43.7614 16.094 44.1154 16.202 44.5394 16.202ZM46.4354 17V12.23H46.3154V8.36H47.3894V17H46.4354ZM51.8785 17.18C51.2425 17.18 50.6865 17.04 50.2105 16.76C49.7385 16.476 49.3705 16.082 49.1065 15.578C48.8425 15.07 48.7105 14.478 48.7105 13.802C48.7105 13.094 48.8405 12.482 49.1005 11.966C49.3605 11.446 49.7225 11.046 50.1865 10.766C50.6545 10.482 51.2025 10.34 51.8305 10.34C52.4825 10.34 53.0365 10.49 53.4925 10.79C53.9525 11.09 54.2965 11.518 54.5245 12.074C54.7565 12.63 54.8565 13.292 54.8245 14.06H53.7445V13.676C53.7325 12.88 53.5705 12.286 53.2585 11.894C52.9465 11.498 52.4825 11.3 51.8665 11.3C51.2065 11.3 50.7045 11.512 50.3605 11.936C50.0165 12.36 49.8445 12.968 49.8445 13.76C49.8445 14.524 50.0165 15.116 50.3605 15.536C50.7045 15.956 51.1945 16.166 51.8305 16.166C52.2585 16.166 52.6305 16.068 52.9465 15.872C53.2625 15.676 53.5105 15.394 53.6905 15.026L54.7165 15.38C54.4645 15.952 54.0845 16.396 53.5765 16.712C53.0725 17.024 52.5065 17.18 51.8785 17.18ZM49.4845 14.06V13.202H54.2725V14.06H49.4845ZM58.9203 17.18C58.2763 17.18 57.7203 17.034 57.2523 16.742C56.7883 16.45 56.4303 16.046 56.1783 15.53C55.9263 15.014 55.8003 14.422 55.8003 13.754C55.8003 13.074 55.9283 12.478 56.1843 11.966C56.4403 11.454 56.8023 11.056 57.2703 10.772C57.7383 10.484 58.2883 10.34 58.9203 10.34C59.5683 10.34 60.1263 10.486 60.5943 10.778C61.0623 11.066 61.4203 11.468 61.6683 11.984C61.9203 12.496 62.0463 13.086 62.0463 13.754C62.0463 14.43 61.9203 15.026 61.6683 15.542C61.4163 16.054 61.0563 16.456 60.5883 16.748C60.1203 17.036 59.5643 17.18 58.9203 17.18ZM58.9203 16.166C59.5923 16.166 60.0923 15.942 60.4203 15.494C60.7483 15.046 60.9123 14.466 60.9123 13.754C60.9123 13.022 60.7463 12.44 60.4143 12.008C60.0823 11.572 59.5843 11.354 58.9203 11.354C58.4683 11.354 58.0963 11.456 57.8043 11.66C57.5123 11.864 57.2943 12.146 57.1503 12.506C57.0063 12.866 56.9343 13.282 56.9343 13.754C56.9343 14.482 57.1023 15.066 57.4383 15.506C57.7743 15.946 58.2683 16.166 58.9203 16.166Z"
+            fill="#9333EA"
+          />
+        </svg>
+
+        <span className="text-sm font-medium text-gray-900">Video</span>
         <span className="text-sm text-gray-600">Summer Sale Promotion</span>
+      </div>
+
+      <div className="grid grid-cols-4 text-xs gap-4">
+        <div>
+          <p className="text-gray-700 mb-1">Impressions</p>
+          <p className="text-lg font-semibold text-gray-900">245.7K</p>
+        </div>
+        <div>
+          <p className="text-gray-700 mb-1">Clicks</p>
+          <p className="text-lg font-semibold text-gray-900">12.3K</p>
+        </div>
+        <div>
+          <p className="text-gray-700 mb-1">CTR</p>
+          <p className="text-lg font-semibold text-gray-900">5.02%</p>
+        </div>
+        <div>
+          <p className="text-gray-700 mb-1">Conversion rate</p>
+          <p className="text-lg font-semibold text-gray-900">2.34%</p>
+        </div>
       </div>
     </div>
 
-    <div className="text-right mb-4">
-      <h4 className="text-lg font-semibold text-gray-900">Summer Sale Promotion</h4>
-    </div>
+    <hr />
 
-    <div className="flex items-center justify-between text-sm text-gray-600 mb-2">
-      <span>Impressions</span>
-      <span>Clicks</span>
-      <span>CTR</span>
-      <span>Conversion Rate</span>
-    </div>
-
-    <div className="h-32 bg-gray-50 rounded-lg flex items-center justify-center">
-      <div className="flex items-center gap-8">
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-orange-400 rounded"></div>
-          <span className="text-sm">Impressions</span>
+    {/* Image Ad Section */}
+    <div className="rounded-lg p-4">
+      <div className="flex items-center gap-2 mb-4">
+        <div className="w-6 h-6 bg-green-100 rounded flex items-center justify-center">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M2 2h10c.55 0 1 .45 1 1v8c0 .55-.45 1-1 1H2c-.55 0-1-.45-1-1V3c0-.55.45-1 1-1zm0 9h10V3H2v8zm1.5-2l1.5-2 2 2.5 2.5-3L11 10H3.5z"
+              fill="#16A34A"
+            />
+          </svg>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-blue-400 rounded"></div>
-          <span className="text-sm">Clicks</span>
+        <span className="text-sm font-medium text-gray-900">Image</span>
+        <span className="text-sm text-gray-600">New Product Launch</span>
+      </div>
+
+      <div className="grid grid-cols-4 gap-4 text-xs">
+        <div>
+          <p className="text-gray-700 mb-1">Impressions</p>
+          <p className="text-lg font-semibold text-gray-900">245.7K</p>
+        </div>
+        <div>
+          <p className="text-gray-700 mb-1">Clicks</p>
+          <p className="text-lg font-semibold text-gray-900">12.3K</p>
+        </div>
+        <div>
+          <p className="text-gray-700 mb-1">CTR</p>
+          <p className="text-lg font-semibold text-gray-900">5.02%</p>
+        </div>
+        <div>
+          <p className="text-gray-700 mb-1">Conversion rate</p>
+          <p className="text-lg font-semibold text-gray-900">2.34%</p>
         </div>
       </div>
     </div>
   </div>
 );
-

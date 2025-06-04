@@ -45,7 +45,7 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
             value={data.campaignName}
             placeholder="Enter campaign name"
             className="w-full"
-            onChange={(e) => onInputChange("campaignName", e.target.value)}
+            onChange={(e:any) => onInputChange("campaignName", e.target.value)}
             autoComplete="off"
           />
         </div>
@@ -73,7 +73,7 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
             placeholder="Start"
             type="date"
             className="w-full"
-            onChange={(e) => onInputChange("startDate", e.target.value)}
+            onChange={(e:any) => onInputChange("startDate", e.target.value)}
             autoComplete="off"
           />
 
@@ -83,7 +83,7 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
             placeholder="End"
             type="date"
             className="w-full mt-7"
-            onChange={(e) => onInputChange("endDate", e.target.value)}
+            onChange={(e:any) => onInputChange("endDate", e.target.value)}
             autoComplete="off"
           />
         </div>

@@ -17,5 +17,12 @@ export { ReactComponent as LogoutIcon } from './images/logout.svg';
 export { ReactComponent as CampaingnsIcon } from './images/campaigns.svg';
 export { ReactComponent as EyeIcon } from './images/eye.svg';
 export { ReactComponent as RateIcon } from './images/rate.svg';
-
+export { ReactComponent as GenderIcon } from './images/gender.svg';
+export { ReactComponent as TimelineIcon } from './images/timeline.svg';
+export { ReactComponent as ScheduleIcon } from './images/sch.svg';
+export { ReactComponent as RangeIcon } from './images/range.svg';
+export { ReactComponent as AdvetIcon } from './images/advert.svg';
+export { ReactComponent as AddsIcon } from './images/ads.svg';
+export { ReactComponent as InterestIcon } from './images/interest.svg';
+export { ReactComponent as FlagIcon } from './images/flag.svg';
 

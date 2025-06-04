@@ -53,3 +53,33 @@ export interface CampaignData {
   status?: 'Active' | 'Scheduled' | 'Completed' | 'Paused';
 }
 
+export interface EditCampaignData {
+  name: string;
+  status: 'Active' | 'Paused' | 'Completed';
+  daysRemaining: number;
+  impressions: number;
+  performance: number;
+  conversionRate: number;
+  avgEngagementTime: number;
+}
+
+export interface MetricCardProps {
+  icon: React.ReactNode;
+  label: string;
+  value: string | number;
+  subtitle?: string;
+  color: string;
+}
+
+export interface AlertCardProps {
+  type: 'success' | 'info' | 'warning';
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}
+
+export interface DetailRowProps {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+}

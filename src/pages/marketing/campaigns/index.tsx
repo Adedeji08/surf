@@ -2,7 +2,6 @@ import { useState } from "react";
 import { CampaignData } from "../../../components/types";
 import AudienceTargeting from "../../../components/marketing/campaign/audience-target";
 import CampaignDetails from "../../../components/marketing/campaign/campaign-details";
-import AdManagement from "../../../components/marketing/campaign/ad-management";
 import WifiLocation from "../../../components/marketing/campaign/wifi-location";
 
 const CreateCampaign: React.FC = () => {

@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Input from "../../components/input";
 
 export interface CampaignData {
-  _id?: string;
+  id?: string;
   campaignName: string;
   location?: string;
   ads?: number;
@@ -30,11 +30,11 @@ const MarketingTable: React.FC<UserTableProps> = ({ data, selectedStatus }) => {
     { header: "Performance", accessor: "performance" },
     { header: "Date Range", accessor: "dateRange" },
     { header: "Status", accessor: "status" },
-    { header: "", accessor: "_id" },
+    { header: "", accessor: "id" },
   ];
 
-  const handleUserClick = (_id: string) => {
-    navigate(`/market/${_id}`);
+  const handleUserClick = (id: string) => {
+    navigate(`/campaign/${id}`);
   };
 
   useEffect(() => {

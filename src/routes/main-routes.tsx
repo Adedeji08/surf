@@ -2,6 +2,7 @@ import Mainlayout from "../components/layout";
 import DashboardOverview from "../pages/dashboard";
 import MarketingDashboard from "../pages/marketing";
 import CreateCampaign from "../pages/marketing/campaigns";
+import EditCampaign from "../pages/marketing/edit-campaign";
 import AuthGuard from "../utils/route-gaurd/auth-guard";
 
 interface RouteConfig {
@@ -57,6 +58,7 @@ const MainRoutes = [
       { path: "/", element: <DashboardOverview /> },
       { path: "/marketing", element: <MarketingDashboard /> },
       { path: "/create-campaign", element: <CreateCampaign /> },
+       { path: "/campaign/:id", element: <EditCampaign /> },
     ],
   },
 ];

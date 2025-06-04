@@ -40,7 +40,9 @@ const MenuItem: React.FC<MenuItemProps> = ({ to, label, icon, onClick }) => {
             : "text-[#4B5563] hover:bg-[#E0E7FF] hover:text-gray-900"
         }`}
       >
-        <span className={`w-5 h-5 ${active ? "text-blue-600" : "text-gray-400"}`}>
+        <span
+          className={`w-5 h-5 ${active ? "text-blue-600" : "text-gray-400"}`}
+        >
           {icon}
         </span>
         <span>{label}</span>
@@ -71,8 +73,11 @@ const Menu: React.FC = () => {
               : "text-[#4B5563] hover:bg-[#E0E7FF] hover:text-gray-900"
           }`}
         >
-          <Link to={'/marketing'} className="flex items-center gap-3">
-            <TrendingUp size={20} className={isMarketingActive ? "text-blue-600" : "text-gray-400"} />
+          <Link to={"/marketing"} className="flex items-center gap-3">
+            <TrendingUp
+              size={20}
+              className={isMarketingActive ? "text-blue-600" : "text-gray-400"}
+            />
             <span>Marketing</span>
           </Link>
           {marketingOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -80,19 +85,42 @@ const Menu: React.FC = () => {
 
         {marketingOpen && (
           <div className="mt-1 space-y-1">
-            <MenuItem to="/create-campaign" icon={<span className="w-2" />} label="Campaigns" />
-            <MenuItem to="/marketing/logs" icon={<span className="w-2" />} label="Campaigns Log" />
+            <MenuItem
+              to="/create-campaign"
+              icon={<span className="w-2" />}
+              label="Campaigns"
+            />
           </div>
         )}
       </div>
 
       {/* Other menu items */}
       <MenuItem to="/#users" icon={<Users size={20} />} label="Users" />
-      <MenuItem to="/#locations" icon={<Wifi size={20} />} label="Wi-Fi locations" />
-      <MenuItem to="/#payments" icon={<CreditCard size={20} />} label="Payments" />
-      <MenuItem to="/#automations" icon={<Bot size={20} />} label="AI automations" />
-      <MenuItem to="/#analytics" icon={<BarChart3 size={20} />} label="Analytics" />
-      <MenuItem to="/#splash" icon={<Layers size={20} />} label="Splash pages" />
+      <MenuItem
+        to="/#locations"
+        icon={<Wifi size={20} />}
+        label="Wi-Fi locations"
+      />
+      <MenuItem
+        to="/#payments"
+        icon={<CreditCard size={20} />}
+        label="Payments"
+      />
+      <MenuItem
+        to="/#automations"
+        icon={<Bot size={20} />}
+        label="AI automations"
+      />
+      <MenuItem
+        to="/#analytics"
+        icon={<BarChart3 size={20} />}
+        label="Analytics"
+      />
+      <MenuItem
+        to="/#splash"
+        icon={<Layers size={20} />}
+        label="Splash pages"
+      />
     </nav>
   );
 };

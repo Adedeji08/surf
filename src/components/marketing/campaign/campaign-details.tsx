@@ -18,9 +18,9 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
 }) => {
   const advertiserOptions = [
     { value: "", label: "Select advertiser" },
-    { value: "company-a", label: "Company A" },
-    { value: "company-b", label: "Company B" },
-    { value: "company-c", label: "Company C" },
+    { value: "company-a", label: "Nigerian Breweries" },
+    { value: "company-b", label: "Guiness" },
+    { value: "company-c", label: "Refine Limited" },
   ];
 
   const limitTypeOptions = [
@@ -103,10 +103,10 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
       </div>
 
       <AdManagement
-        onImageAdClick={() => console.log("Image ad clicked")}
-        onVideoAdClick={() => console.log("Video ad clicked")}
-        onAppAdClick={() => console.log("App ad clicked")}
-        onImportAdClick={() => console.log("Import ad clicked")}
+        onImageAdClick={() => {}}
+        onVideoAdClick={() => {}}
+        onAppAdClick={() => {}}
+        onImportAdClick={() => {}}
       />
     </div>
   );

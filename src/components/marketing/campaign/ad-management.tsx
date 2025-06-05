@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Select from "../../select";
 import ImageAdModal from "../modal/image-ads";
 import VideoAdModal from "../modal/video-ads";
@@ -12,12 +12,39 @@ interface AdManagementProps {
   onImportAdClick?: () => void;
 }
 
+interface SavedAdData {
+  name: string;
+  description: string;
+  selectedImage: number;
+  selectedImageData: {
+    id: number;
+    src: string;
+    alt: string;
+    isUploaded: boolean;
+    file?: any;
+  };
+  destinationUrl: string;
+  skipDelay: string;
+  type: string;
+  enabled?: boolean;
+}
+
+interface StoredImage {
+  id: number;
+  src: string;
+  alt: string;
+  isUploaded: boolean;
+}
+
 const AdManagement: React.FC<AdManagementProps> = ({
   onImageAdClick,
   onVideoAdClick,
   onAppAdClick,
   onImportAdClick,
 }) => {
+  const [uploadedImages, setUploadedImages] = useState<StoredImage[]>([]);
+  const [savedAds, setSavedAds] = useState<SavedAdData[]>([]);
+
   const AdsInterval = [
     { value: "", label: "Select limit type" },
     { value: "2mins", label: "2 minutes" },
@@ -30,6 +57,12 @@ const AdManagement: React.FC<AdManagementProps> = ({
   const [videoModalVisible, setVideoModalVisible] = useState(false);
   const [appModalVisible, setAppModalVisible] = useState(false);
   const [importModalVisible, setImportModalVisible] = useState(false);
+
+  // Load images and ads from in-memory storage
+  useEffect(() => {
+    // Note: Using in-memory storage instead of localStorage for Claude.ai compatibility
+    // In a real application, you would use localStorage here
+  }, []);
 
   const handleImageAdClick = () => {
     setImageModalVisible(true);
@@ -49,6 +82,37 @@ const AdManagement: React.FC<AdManagementProps> = ({
   const handleImportAdClick = () => {
     setImportModalVisible(true);
     onImportAdClick?.();
+  };
+
+  const handleImageAdSave = (data: SavedAdData) => {
+    const updatedAds = [
+      ...savedAds,
+      { ...data, id: Date.now(), enabled: true },
+    ];
+    setSavedAds(updatedAds);
+    setImageModalVisible(false);
+  };
+
+  const deleteImage = (imageId: number) => {
+    const updatedImages = uploadedImages.filter((img) => img.id !== imageId);
+    setUploadedImages(updatedImages);
+  };
+
+  const deleteAd = (adIndex: number) => {
+    const updatedAds = savedAds.filter((_, index) => index !== adIndex);
+    setSavedAds(updatedAds);
+  };
+
+  const toggleAdEnabled = (adIndex: number) => {
+    const updatedAds = savedAds.map((ad, index) =>
+      index === adIndex ? { ...ad, enabled: !ad.enabled } : ad
+    );
+    setSavedAds(updatedAds);
+  };
+
+  const handlePreview = (ad: SavedAdData) => {
+    console.log("Preview ad:", ad);
+    // Implement preview functionality
   };
 
   return (
@@ -102,6 +166,167 @@ const AdManagement: React.FC<AdManagementProps> = ({
         </button>
       </div>
 
+      {/* Display Saved Ads in Card Format */}
+      {savedAds.length > 0 && (
+        <div className="mt-6 gap-7 grid md:grid-cols-3 grid-cols-1">
+          {savedAds.map((ad, index) => (
+            <div
+              key={index}
+              className="border border-gray-200  rounded-lg p-4 bg-white shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className=" items-start gap-4">
+                {/* Ad Image */}
+                <div className="flex-shrink-0 relative">
+                  <div className="w-full h-44 rounded-lg overflow-hidden bg-gray-100 border">
+                    <img
+                      src={ad.selectedImageData.src}
+                      alt={ad.selectedImageData.alt}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        target.src =
+                          'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="64" viewBox="0 0 80 64"><rect width="80" height="64" fill="%23f3f4f6"/><text x="40" y="32" text-anchor="middle" dy=".3em" fill="%236b7280" font-size="10">Image</text></svg>';
+                      }}
+                    />
+                    <div className="absolute  top-3 right-2">
+                      <span
+                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                          ad.type === "Video"
+                            ? "bg-purple-100 text-purple-800"
+                            : "bg-green-100 text-green-800"
+                        }`}
+                      >
+                        {ad.type === "Video" ? "📹 Video" : "🖼️ Image"}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Ad Content */}
+                <div className="flex-1 min-w-0 mt-3">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <h4 className="text-base font-semibold text-gray-900 truncate">
+                        {ad.name || "Salah Sales"}
+                      </h4>
+                      <p className="text-sm text-gray-600 mt-1 truncate">
+                        {ad.destinationUrl || "http://flag.ng.com"}
+                      </p>
+                    </div>
+
+                    {/* Toggle Switch */}
+                    <div className="flex-shrink-0 ml-4">
+                      <button
+                        onClick={() => toggleAdEnabled(index)}
+                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                          ad.enabled ? "bg-blue-600" : "bg-gray-300"
+                        }`}
+                      >
+                        <span
+                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                            ad.enabled ? "translate-x-6" : "translate-x-1"
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex justify-between items-center gap-3 mt-3">
+                    <button
+                      onClick={() => handlePreview(ad)}
+                      className="flex items-center gap-1 px-3 py-1.5 text-sm text-blue-600 border border-blue-200 rounded-md hover:bg-blue-50 transition-colors"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                      Preview
+                    </button>
+
+                    <button onClick={() => deleteAd(index)}>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Display Uploaded Images */}
+      {uploadedImages.length > 0 && (
+        <div className="mt-6">
+          <h4 className="text-lg font-semibold text-gray-700 mb-3">
+            Uploaded Images
+          </h4>
+          <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4">
+            {uploadedImages.map((image) => (
+              <div key={image.id} className="relative group">
+                <div className="aspect-square rounded-lg overflow-hidden border-2 border-gray-200 hover:border-blue-400 transition-colors">
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.src =
+                        'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f3f4f6"/><text x="50" y="50" text-anchor="middle" dy=".3em" fill="%236b7280">Error</text></svg>';
+                    }}
+                  />
+                </div>
+                <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button
+                    onClick={() => deleteImage(image.id)}
+                    className="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-600"
+                    title="Delete image"
+                  >
+                    ×
+                  </button>
+                </div>
+                <p
+                  className="text-xs text-gray-500 mt-1 truncate"
+                  title={image.alt}
+                >
+                  {image.alt}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Empty state */}
+      {/* {uploadedImages.length === 0 && savedAds.length === 0 && (
+        <div className="mt-6 text-center py-8 border-2 border-dashed border-gray-300 rounded-lg">
+          <div className="text-gray-400 text-4xl mb-2">📷</div>
+          <p className="text-gray-500">No images or ads yet</p>
+          <p className="text-gray-400 text-sm">
+            Create your first image ad to get started
+          </p>
+        </div>
+      )} */}
+
       <Select
         name="adtype"
         label="Ads Interval (min)"
@@ -140,17 +365,18 @@ const AdManagement: React.FC<AdManagementProps> = ({
       <ImageAdModal
         visible={imageModalVisible}
         onClose={() => setImageModalVisible(false)}
-        onSave={(data) => {
-          console.log("Image ad saved:", data);
-          setImageModalVisible(false);
-        }}
+        onSave={handleImageAdSave}
       />
 
       <VideoAdModal
         visible={videoModalVisible}
         onClose={() => setVideoModalVisible(false)}
         onSave={(data) => {
-          console.log("Video ad saved:", data);
+          const updatedAds = [
+            ...savedAds,
+            { ...data, id: Date.now(), enabled: true },
+          ];
+          setSavedAds(updatedAds);
           setVideoModalVisible(false);
         }}
       />
@@ -159,7 +385,7 @@ const AdManagement: React.FC<AdManagementProps> = ({
         visible={appModalVisible}
         onClose={() => setAppModalVisible(false)}
         onSave={(data) => {
-          console.log('App ad saved:', data);
+          console.log("App ad saved:", data);
           setAppModalVisible(false);
         }}
       />
@@ -168,7 +394,6 @@ const AdManagement: React.FC<AdManagementProps> = ({
         visible={importModalVisible}
         onClose={() => setImportModalVisible(false)}
         onSave={(data) => {
-          console.log('Import ad saved:', data);
           setImportModalVisible(false);
         }}
       />

@@ -43,10 +43,7 @@ const CreateCampaign: React.FC = () => {
     setCampaignData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleLaunch = () => {
-    console.log("Launching campaign:", campaignData);
-    // Handle campaign launch logic
-  };
+  const handleLaunch = () => {};
 
   return (
     <div className="min-h-screen">

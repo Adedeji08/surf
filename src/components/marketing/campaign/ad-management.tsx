@@ -4,6 +4,7 @@ import ImageAdModal from "../modal/image-ads";
 import VideoAdModal from "../modal/video-ads";
 import AppAdModal from "../modal/ad-modal";
 import ImportAdModal from "../modal/import-ad";
+import AISchedulingComponent from "./schedule";
 
 interface AdManagementProps {
   onImageAdClick?: () => void;
@@ -353,12 +354,18 @@ const AdManagement: React.FC<AdManagementProps> = ({
           />
         </button>
 
-        <p className="text-sm text-gray-500">
-          Campaign will run{" "}
-          {enabled
-            ? "on a custom schedule"
-            : "all day, every day within the date range"}
-        </p>
+        <div className="text-sm text-gray-500">
+          {enabled ? (
+            <div>
+              <p>Campaign will run all day within the date range</p>
+              <AISchedulingComponent />
+            </div>
+          ) : (
+            <div>
+              <p>Campaign will run on specific days and times</p>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Modals */}

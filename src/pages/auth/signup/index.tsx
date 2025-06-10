@@ -74,7 +74,7 @@ const SignUp = () => {
         Create your account
       </h1>
       <p className="text-[#4B5563] text-[14px] text-center">
-        Join SoftAds to start managing your Wi-Fi hotspots
+        Join SurfAds to start managing your Wi-Fi hotspots
       </p>
 
       {/* <button className="w-full text-[14px] py-2 px-4 border border-[#A5B4FC] text-[#4B5563] rounded-md flex gap-3 items-center justify-center mt-5">

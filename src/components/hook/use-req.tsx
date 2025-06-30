@@ -83,9 +83,9 @@ export default function useRequest(
           error?.message === "Failed to fetch"
             ? "Network error, please check your connection."
             : "An error occurred, please try again";
-        showToast(errorMessage, false, {
-          position: "top-right",
-        });
+        // showToast(errorMessage, false, {
+        //   position: "top-right",
+        // });
       }
 
       // Return default error response

@@ -1,5 +1,6 @@
 import React from "react";
 import { LogoIcon } from "../assets/icon";
+import { Link } from "react-router-dom";
 
 // Enhanced Card component with props similar to your example
 interface CardProps {
@@ -36,7 +37,9 @@ export function Card(props: CardProps) {
                    radial-gradient(circle at bottom right, #c7d2fe, transparent 30%)`,
       }}
     >
-      <LogoIcon />
+      <Link to={"/signin"}>
+        <LogoIcon />
+      </Link>
 
       <div
         style={combinedStyle}

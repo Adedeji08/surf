@@ -63,7 +63,7 @@ const SignUp = () => {
 
   return (
     <Card>
-      <Link to={"/"} className="flex gap-3 text-[#4B5563] text-[14px]">
+      <Link to={"/signin"} className="flex gap-3 text-[#4B5563] text-[14px]">
         <span className="mt-1">
           <BackIcon />
         </span>

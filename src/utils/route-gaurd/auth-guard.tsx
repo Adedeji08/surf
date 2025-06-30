@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ClipLoader } from "react-spinners";
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -7,20 +8,32 @@ interface AuthGuardProps {
 
 const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
   const navigate = useNavigate();
-  const isLoggedIn = localStorage.getItem("token");
-  const [hasShownToast, setHasShownToast] = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [hasAccess, setHasAccess] = useState(false);
 
   useEffect(() => {
-    if (isLoggedIn === null && !hasShownToast) {
-      navigate("/signin", { replace: true });
-      setHasShownToast(true);
-    }
-    if (isLoggedIn && window.location.pathname === "/") {
-      navigate("/", { replace: true });
-    }
-  }, [isLoggedIn, navigate, hasShownToast]);
+    const token = localStorage.getItem("token");
 
-  return <>{children}</>;
+    if (!token) {
+      navigate("/signin", { replace: true });
+      setHasAccess(false);
+    } else {
+      setHasAccess(true);
+    }
+
+    // Always stop loading after auth check
+    setIsCheckingAuth(false);
+  }, [navigate]);
+
+  if (isCheckingAuth) {
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <ClipLoader size={50} color="#3b82f6" />
+      </div>
+    );
+  }
+
+  return hasAccess ? <>{children}</> : null;
 };
 
 export default AuthGuard;

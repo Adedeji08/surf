@@ -18,8 +18,7 @@ const DashBoardsHeader = ({ user }: UserProfile) => {
 
   const handleSignOut = () => {
     signOut();
-    navigate("/");
-    window.location.reload();
+    navigate("/signin");
   };
 
   return (

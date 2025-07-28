@@ -1,6 +1,5 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import { EditCampaignData } from "../../../components/types";
 import { CampaignHeader } from "../../../components/marketing/campaign/edit-campaign/header";
 import { MetricCard } from "../../../components/marketing/campaign/edit-campaign/metric";
 import {
@@ -18,32 +17,78 @@ import {
   CheckCircle,
 } from "lucide-react";
 import Sales from "../../../components/marketing/campaign/edit-campaign/sales-chart";
+import { CampaignData } from "../marketing";
+
+const DUMMY_CAMPAIGNS: CampaignData[] = [
+  {
+    _id: "1",
+    campaignName: "Hotel Lobby Exclusive Campaign",
+    location: "Rooms",
+    ads: 3,
+    performance: "3320 clicks 65.3% CTR",
+    dateRange: "3 Mar 2025 - 1 Mar 2025",
+    status: "Active",
+  },
+  {
+    _id: "2",
+    campaignName: "Hotel Lobby Retail Campaign",
+    location: "Retail Shops",
+    ads: 1,
+    performance: "No data",
+    dateRange: "3 Feb 2025 - 14 Feb 2025",
+    status: "Scheduled",
+  },
+  {
+    _id: "3",
+    campaignName: "Hotel Lobby Sport Promo",
+    location: "Lobby",
+    ads: 2,
+    performance: "3320 clicks 56.3% CTR",
+    dateRange: "4 Feb 2025 - 10 Feb 2025",
+    status: "Active",
+  },
+  {
+    _id: "4",
+    campaignName: "Hotel Pool Promo Campaign",
+    location: "Pool",
+    ads: 3,
+    performance: "412 clicks 7.59% CTR",
+    dateRange: "21 Jan 2025 - 31 Jan 2025",
+    status: "Completed",
+  },
+  {
+    _id: "5",
+    campaignName: "Hotel Pool Promo Campaign",
+    location: "Pool",
+    ads: 3,
+    performance: "412 clicks 7.59% CTR",
+    dateRange: "21 Jan 2025 - 31 Jan 2025",
+    status: "Completed",
+  },
+];
 
 const EditCampaign = () => {
-  const campaignData: EditCampaignData = {
-    name: "Hotel Lobby Exclusive Campaign",
-    status: "Active",
-    daysRemaining: 4,
-    impressions: 225000,
-    performance: 0.8,
-    conversionRate: 5.56,
-    avgEngagementTime: 4.5,
-  };
+  const { id } = useParams<{ id: string }>();
+  const campaign = DUMMY_CAMPAIGNS.find((c) => c._id === id);
+
+  if (!campaign) {
+    return <div className="p-6 text-red-500">Campaign not found.</div>;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       <div className="max-w-7xl mx-auto">
-        <CampaignHeader campaignName={campaignData.name} />
+        <CampaignHeader campaignName={campaign.campaignName} />
 
-        {/* Metrics Row */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <MetricCard
             icon={<Calendar className="w-5 h-5 text-blue-600" />}
             label="Status"
-            value={campaignData.status}
-            subtitle={`${campaignData.daysRemaining} days remaining`}
+            value={campaign.status!}
+            subtitle="4 days remaining"
             color="bg-blue-100"
           />
+
           <MetricCard
             icon={<Target className="w-5 h-5 text-green-600" />}
             label="Impressions"
@@ -67,7 +112,6 @@ const EditCampaign = () => {
           />
         </div>
 
-        {/* Alert Cards Row */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <AlertCard
             type="success"
@@ -89,7 +133,6 @@ const EditCampaign = () => {
           />
         </div>
 
-        {/* Details and Performance Row */}
         <div className="grid  gap-8">
           <CampaignDetails1 />
         </div>

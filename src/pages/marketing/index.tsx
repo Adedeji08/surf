@@ -64,7 +64,7 @@ const MarketingDashboard = () => {
             dateRange: '21 Jan 2025 - 31 Jan 2025',
             status: 'Completed'
         },
-        // Add more dummy data as needed
+       
     ]);
   return (
     <div className="mx-6 my-6">

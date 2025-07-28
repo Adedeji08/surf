@@ -34,7 +34,7 @@ const LocationTable: React.FC<UserTableProps> = ({ data, selectedStatus }) => {
   ];
 
   const handleUserClick = (id: string) => {
-    navigate(`/location/${id}`);
+    navigate(`/location#location/${id}`);
   };
 
   useEffect(() => {

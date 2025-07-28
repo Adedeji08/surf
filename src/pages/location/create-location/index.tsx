@@ -135,9 +135,9 @@ const CreateWifiLocation: React.FC<CreateWifiLocationProps> = ({
   ];
 
   const adminOptions = [
-    { value: "admin-1", label: "John Smith" },
-    { value: "admin-2", label: "Sarah Johnson" },
-    { value: "admin-3", label: "Mike Wilson" },
+    { value: "admin-1", label: "Akohamen Agenmonmen" },
+    { value: "admin-2", label: "John Smith" },
+    { value: "admin-3", label: "Sarah Johnson" },
   ];
 
   const languageOptions = [
@@ -147,12 +147,14 @@ const CreateWifiLocation: React.FC<CreateWifiLocationProps> = ({
     { value: "de", label: "German" },
   ];
 
-  const timeZoneOptions = [
-    { value: "UTC-8", label: "Pacific Time (UTC-8)" },
-    { value: "UTC-5", label: "Eastern Time (UTC-5)" },
-    { value: "UTC+0", label: "Greenwich Mean Time (UTC+0)" },
-    { value: "UTC+1", label: "Central European Time (UTC+1)" },
-  ];
+const timeZoneOptions = [
+  { value: "UTC-8", label: "Pacific Time (UTC-8)" },
+  { value: "UTC-5", label: "Eastern Time (UTC-5)" },
+  { value: "UTC+0", label: "Greenwich Mean Time (GMT / UTC+0)" },
+  { value: "UTC+1", label: "West Africa Time (WAT / UTC+1)" },
+  { value: "UTC+1", label: "Central European Time (CET / UTC+1)" },
+];
+
 
   return (
     <div className="mx-auto">

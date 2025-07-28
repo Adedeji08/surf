@@ -13,7 +13,6 @@ import {
 } from "../../assets/icon";
 import DashboardChart from "../../components/charts/dynamic-chart";
 import useRequest from "../../components/hook/use-req";
-import { useSearchParams } from "react-router-dom";
 
 // Define the chart data interface
 interface ChartDataPoint {
@@ -22,26 +21,16 @@ interface ChartDataPoint {
   sessions: number;
   bandwidth: number;
   impressions: number;
-}
-
-// Define metrics data structure for different time periods
-interface MetricsData {
-  users: { value: string; change: string; changeType: 'positive' | 'negative' };
-  totalLogins: { value: string; change: string; changeType: 'positive' | 'negative' };
-  bandwidth: { value: string; change: string; changeType: 'positive' | 'negative' };
-  avgSession: { value: string; change: string; changeType: 'positive' | 'negative' };
-  hotspots: { value: string; change: string; changeType: 'positive' | 'negative' };
-  locations: { value: string; change: string; changeType: 'positive' | 'negative' };
-  splashPages: { value: string; change: string; changeType: 'positive' | 'negative' };
-  campaignStats: { value: string; change: string; changeType: 'positive' | 'negative' };
+  hotspots?: number;
+  locations?: number;
+  splashPages?: number;
+  campaignAds?: number;
 }
 
 const DashboardOverview: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Last 7 days");
   const [isLoading, setIsLoading] = useState(false);
- const userToken = localStorage.getItem("token");
-  const [searchParams] = useSearchParams();
-  const token = searchParams.get("token");
+  const userToken = localStorage.getItem("token");
   const [user, setUser] = useState<Profile | null>(null);
   const { makeRequest: getProfile } = useRequest("/auth/user", "GET", {
     Authorization: `Bearer ${userToken}`,
@@ -49,206 +38,189 @@ const DashboardOverview: React.FC = () => {
 
   const tabs = ["Today", "Last 7 days", "Last 30 days", "Custom range"];
 
-  // Dynamic metrics data based on selected tab
-  const getMetricsDataByTab = (tab: string): MetricsData => {
-    const metricsMap: Record<string, MetricsData> = {
-      "Today": {
-        users: { value: "12,543", change: "+8.2% vs yesterday", changeType: "positive" },
-        totalLogins: { value: "18,392", change: "+12.1% vs yesterday", changeType: "positive" },
-        bandwidth: { value: "1.2TB", change: "+5.3% vs yesterday", changeType: "positive" },
-        avgSession: { value: "8m 32s", change: "-2.1% vs yesterday", changeType: "negative" },
-        hotspots: { value: "124", change: "0% vs yesterday", changeType: "positive" },
-        locations: { value: "45", change: "0% vs yesterday", changeType: "positive" },
-        splashPages: { value: "35", change: "+1% vs yesterday", changeType: "positive" },
-        campaignStats: { value: "89", change: "+3% vs yesterday", changeType: "positive" },
-      },
-      "Last 7 days": {
-        users: { value: "81,925", change: "+12.5% vs last period", changeType: "positive" },
-        totalLogins: { value: "139,270", change: "+15.3% vs last period", changeType: "positive" },
-        bandwidth: { value: "14443.03TB", change: "+18.3% vs last period", changeType: "positive" },
-        avgSession: { value: "12m 45s", change: "-1.1% vs last period", changeType: "negative" },
-        hotspots: { value: "124", change: "+2% vs last period", changeType: "positive" },
-        locations: { value: "45", change: "-4% vs last period", changeType: "negative" },
-        splashPages: { value: "167,122", change: "+6% vs last period", changeType: "positive" },
-        campaignStats: { value: "215", change: "+2% vs last period", changeType: "positive" },
-      },
-      "Last 30 days": {
-        users: { value: "350,562", change: "+22.8% vs last period", changeType: "positive" },
-        totalLogins: { value: "595,939", change: "+18.7% vs last period", changeType: "positive" },
-        bandwidth: { value: "62019.77TB", change: "+25.2% vs last period", changeType: "positive" },
-        avgSession: { value: "21.25s", change: "+3.4% vs last period", changeType: "positive" },
-        hotspots: { value: "124", change: "+8% vs last period", changeType: "positive" },
-        locations: { value: "47", change: "+4% vs last period", changeType: "positive" },
-        splashPages: { value: "715,129", change: "+12% vs last period", changeType: "positive" },
-        campaignStats: { value: "892", change: "+15% vs last period", changeType: "positive" },
-      },
-      "Custom range": {
-        users: { value: "89,234", change: "+16.3% vs last period", changeType: "positive" },
-        totalLogins: { value: "156,743", change: "+14.2% vs last period", changeType: "positive" },
-        bandwidth: { value: "8.3TB", change: "+19.8% vs last period", changeType: "positive" },
-        avgSession: { value: "11m 18s", change: "-0.5% vs last period", changeType: "negative" },
-        hotspots: { value: "124", change: "+5% vs last period", changeType: "positive" },
-        locations: { value: "46", change: "+2% vs last period", changeType: "positive" },
-        splashPages: { value: "36", change: "+8% vs last period", changeType: "positive" },
-        campaignStats: { value: "456", change: "+7% vs last period", changeType: "positive" },
-      },
-    };
-
-    return metricsMap[tab] || metricsMap["Last 7 days"];
-  };
-
   // Generate metrics based on active tab
   const generateMetrics = (tab: string): Metric[] => {
-    const data = getMetricsDataByTab(tab);
-    
+    const chartData = generateChartData(tab); // <-- dynamically get chart data
+
+    // Example: sum users
+    const sum = (arr: number[]) => arr.reduce((acc, val) => acc + val, 0);
+    const format = (num: number) => num.toLocaleString();
+
+    const usersTotal = sum(chartData.map((d) => d.users));
+    const sessionsTotal = sum(chartData.map((d) => d.sessions));
+    const bandwidthTotal = sum(chartData.map((d) => d.bandwidth));
+    const impressionsTotal = sum(chartData.map((d) => d.impressions));
+    const hotspots = sum(chartData.map((d) => Number(d.hotspots) || 0));
+    const location = sum(chartData.map((d) => Number(d.locations) || 0));
+    const SplashPages = sum(chartData.map((d) => d.splashPages ?? 0));
+    const CampaignAds = sum(chartData.map((d) => d.campaignAds ?? 0));
+
     return [
       {
         title: "Users",
-        value: data.users.value,
-        change: data.users.change,
-        changeType: data.users.changeType,
+        value: format(usersTotal),
+        change: "+8.2% vs previous", // Optional: compute real change if needed
+        changeType: "positive",
         icon: <User />,
         iconBg: "bg-blue-100",
         iconColor: "text-blue-600",
       },
       {
         title: "Total logins",
-        value: data.totalLogins.value,
-        change: data.totalLogins.change,
-        changeType: data.totalLogins.changeType,
+        value: format(sessionsTotal),
+        change: "+12.1% vs previous",
+        changeType: "positive",
         icon: <Total />,
         iconBg: "bg-green-100",
         iconColor: "text-green-600",
       },
       {
         title: "Bandwidth",
-        value: data.bandwidth.value,
-        change: data.bandwidth.change,
-        changeType: data.bandwidth.changeType,
+        value: `${bandwidthTotal.toFixed(2)} TB`,
+        change: "+5.3% vs previous",
+        changeType: "positive",
         icon: <Bandwidth />,
         iconBg: "bg-purple-100",
         iconColor: "text-purple-600",
       },
       {
         title: "Avg. Session",
-        value: data.avgSession.value,
-        change: data.avgSession.change,
-        changeType: data.avgSession.changeType,
+        value: format(impressionsTotal),
+        change: "-2.1% vs previous",
+        changeType: "negative",
         icon: <AVG />,
         iconBg: "bg-yellow-100",
         iconColor: "text-yellow-600",
       },
       {
         title: "Hotspots",
-        value: data.hotspots.value,
-        change: data.hotspots.change,
-        changeType: data.hotspots.changeType,
+        value: format(hotspots),
+        change: "+3% vs previous",
+        changeType: "positive",
         icon: <Hotspot />,
         iconBg: "bg-indigo-100",
         iconColor: "text-indigo-600",
       },
       {
         title: "Locations",
-        value: data.locations.value,
-        change: data.locations.change,
-        changeType: data.locations.changeType,
+        value: format(location),
+        change: "+2% vs previous",
+        changeType: "positive",
         icon: <Locations />,
         iconBg: "bg-red-100",
         iconColor: "text-red-600",
       },
       {
         title: "Splash pages",
-        value: data.splashPages.value,
-        change: data.splashPages.change,
-        changeType: data.splashPages.changeType,
+        value: format(SplashPages),
+        change: "+1% vs previous",
+        changeType: "positive",
         icon: <Splashes />,
         iconBg: "bg-teal-100",
         iconColor: "text-teal-600",
       },
       {
         title: "Campaign stats",
-        value: data.campaignStats.value,
-        change: data.campaignStats.change,
-        changeType: data.campaignStats.changeType,
+        value: format(CampaignAds),
+        change: "+3% vs previous",
+        changeType: "positive",
         icon: <ADs />,
         iconBg: "bg-orange-100",
         iconColor: "text-orange-600",
       },
+      // ...others can remain hardcoded or adapt as needed
     ];
   };
 
   // Generate chart data with more realistic patterns based on time range
-  const generateChartData = (timeRange: string): ChartDataPoint[] => {
-    const now = new Date();
-    let days = 7;
-    let baseMultiplier = 1;
-    
-    switch (timeRange) {
-      case "Today":
-        days = 24; // 24 hours for today
-        baseMultiplier = 0.2;
-        break;
-      case "Last 7 days":
-        days = 7;
-        baseMultiplier = 1;
-        break;
-      case "Last 30 days":
-        days = 30;
-        baseMultiplier = 2.5;
-        break;
-      case "Custom range":
-        days = 14;
-        baseMultiplier = 1.8;
-        break;
-      default:
-        days = 7;
-        baseMultiplier = 1;
+const generateChartData = (timeRange: string): ChartDataPoint[] => {
+  const now = new Date();
+  let days = 7;
+  let baseUsers = 2000; // Base daily users
+  let baseMultiplier = 1;
+
+  // Define target totals for each time range
+  const targetTotals = {
+    "Today": { users: 12543, sessions: 18392, bandwidth: 1.2 * 1000 }, // 1.2TB in GB
+    "Last 7 days": { users: 81925, sessions: 139270, bandwidth: 14443.03 * 1000 },
+    "Last 30 days": { users: 350562, sessions: 595939, bandwidth: 62019.77 * 1000 },
+    "Custom range": { users: 89234, sessions: 156743, bandwidth: 8.3 * 1000 }
+  };
+
+  switch (timeRange) {
+    case "Today":
+      days = 24; // 24 hours for today
+      baseMultiplier = targetTotals["Today"].users / (baseUsers * 0.2);
+      break;
+    case "Last 7 days":
+      days = 7;
+      baseMultiplier = targetTotals["Last 7 days"].users / (baseUsers * days);
+      break;
+    case "Last 30 days":
+      days = 30;
+      baseMultiplier = targetTotals["Last 30 days"].users / (baseUsers * days);
+      break;
+    case "Custom range":
+      days = 14;
+      baseMultiplier = targetTotals["Custom range"].users / (baseUsers * days);
+      break;
+    default:
+      days = 7;
+      baseMultiplier = 1;
+  }
+
+  return Array.from({ length: days }, (_, i) => {
+    let date: Date;
+    let dateStr: string;
+
+    if (timeRange === "Today") {
+      date = new Date(now.getTime() - (days - 1 - i) * 60 * 60 * 1000);
+      dateStr = date.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+    } else {
+      date = new Date(now.getTime() - (days - 1 - i) * 24 * 60 * 60 * 1000);
+      dateStr = date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+      });
     }
 
-    return Array.from({ length: days }, (_, i) => {
-      let date: Date;
-      let dateStr: string;
-      
-      if (timeRange === "Today") {
-        // For today, show hourly data
-        date = new Date(now.getTime() - (days - 1 - i) * 60 * 60 * 1000);
-        dateStr = date.toLocaleTimeString('en-US', { 
-          hour: '2-digit', 
-          minute: '2-digit',
-          hour12: false 
-        });
-      } else {
-        // For other ranges, show daily data
-        date = new Date(now.getTime() - (days - 1 - i) * 24 * 60 * 60 * 1000);
-        dateStr = date.toLocaleDateString('en-US', { 
-          month: 'short', 
-          day: 'numeric' 
-        });
-      }
-      
-      // Create more realistic data patterns
-      const dayOfWeek = date.getDay();
-      const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-      const weekendMultiplier = isWeekend ? 0.7 : 1;
-      
-      return {
-        date: dateStr,
-        users: Math.floor((Math.random() * 500 + 200) * baseMultiplier * weekendMultiplier),
-        sessions: Math.floor((Math.random() * 40 + 30) * baseMultiplier * weekendMultiplier),
-        bandwidth: Math.floor((Math.random() * 30 + 25) * baseMultiplier * weekendMultiplier),
-        impressions: Math.floor((Math.random() * 25 + 15) * baseMultiplier * weekendMultiplier),
-      };
-    });
-  };
+    const dayOfWeek = date.getDay();
+    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+    const weekendMultiplier = isWeekend ? 0.7 : 1;
+    const dailyVariation = 0.8 + Math.random() * 0.4; // Random variation between 0.8 and 1.2
+
+    // Calculate values that will sum to the target totals
+    const dailyUsers = Math.floor(baseUsers * baseMultiplier * dailyVariation * weekendMultiplier);
+    const dailySessions = Math.floor(dailyUsers * 1.7); // ~1.7 sessions per user
+    const dailyBandwidth = Math.floor(dailyUsers * 0.2); // ~0.2GB per user
+    const dailyImpressions = Math.floor(dailyUsers * 1.2); // ~1.2 impressions per user
+
+    return {
+      date: dateStr,
+      users: dailyUsers,
+      sessions: dailySessions,
+      bandwidth: dailyBandwidth,
+      impressions: dailyImpressions,
+      hotspots: Math.floor((Math.random() * 5 + 1) * baseMultiplier),
+      locations: Math.floor((Math.random() * 3 + 1) * baseMultiplier),
+      splashPages: Math.floor((Math.random() * 10 + 5) * baseMultiplier),
+      campaignAds: Math.floor((Math.random() * 8 + 2) * baseMultiplier),
+    };
+  });
+};
 
   // Handle tab change with loading state
   const handleTabChange = async (tab: string) => {
     setIsLoading(true);
     setActiveTab(tab);
-    
+
     // Simulate API call delay
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
     setIsLoading(false);
   };
 
@@ -299,7 +271,7 @@ const DashboardOverview: React.FC = () => {
               activeTab === tab
                 ? "bg-[#FFFFFF] text-[#1F2937]"
                 : "text-[#4F46E5] hover:text-gray-900 hover:bg-gray-100"
-            } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
+            } ${isLoading ? "opacity-50 cursor-not-allowed" : ""}`}
           >
             {tab}
             {isLoading && activeTab === tab && (
@@ -321,10 +293,10 @@ const DashboardOverview: React.FC = () => {
             </div>
           </div>
         )}
-        
+
         <Metrics metrics={metrics} />
-        
-        <DashboardChart 
+
+        <DashboardChart
           data={chartData}
           title={`Summary statistics - ${activeTab}`}
           height={400}

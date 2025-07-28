@@ -5,28 +5,26 @@ import Select from "../select";
 const SalesChart = () => {
   const chartRef = useRef(null);
 
-  // Data from your screenshot
+  // Updated dates from July 28 to August 3
   const dates = [
-    "19 Mar",
-    "20 Mar",
-    "21 Mar",
-    "22 Mar",
-    "23 Mar",
-    "24 Mar",
-    "25 Mar",
+    "28 Jul",
+    "29 Jul",
+    "30 Jul",
+    "31 Jul",
+    "1 Aug",
+    "2 Aug",
+    "3 Aug",
   ];
-  const impressions = [38000, 28500, 19000, 9500, 0, 0, 0];
-  const clicks = [2200, 1650, 1100, 550, 0, 0, 0];
 
-  // Calculate totals for the header
+  // Sample data for the week (you can replace with actual data)
+  const impressions = [42000, 31500, 21000, 10500, 5250, 2625, 0];
+  const clicks = [2500, 1875, 1250, 625, 312, 156, 0];
 
   useEffect(() => {
     if (!chartRef.current) return;
 
-    // Initialize chart
     const myChart = echarts.init(chartRef.current);
 
-    // Chart options
     const option = {
       title: {
         left: "center",
@@ -47,7 +45,7 @@ const SalesChart = () => {
       legend: {
         data: ["Impressions", "Clicks"],
         top: 0,
-        rigth: 0
+        right: 0,
       },
       toolbox: {
         feature: {
@@ -62,7 +60,7 @@ const SalesChart = () => {
         left: "3%",
         right: "4%",
         bottom: "15%",
-        top: "25%", // Adjusted to make space for metrics
+        top: "25%",
         containLabel: true,
       },
       xAxis: {
@@ -123,16 +121,13 @@ const SalesChart = () => {
       ],
     };
 
-    // Set chart options
     myChart.setOption(option);
 
-    // Handle window resize
     const handleResize = () => {
       myChart.resize();
     };
     window.addEventListener("resize", handleResize);
 
-    // Cleanup
     return () => {
       window.removeEventListener("resize", handleResize);
       myChart.dispose();
@@ -141,29 +136,17 @@ const SalesChart = () => {
 
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-4">
-      {/* Header with metrics */}
       <div className="flex justify-between mb-4">
         <h3 className="text-base font-semibold mt-2 text-gray-900">
-          Summer Sale Promotion
+          Summer Sale Promotion 
         </h3>
-
-        <Select
-          name="time"
-          options={[
-            { value: "day1", label: "Last 7 days" },
-            { value: "dat2", label: "last 30 days" },
-          ]}
-          value="all"
-          onChange={() => {}}
-        />
       </div>
 
-      {/* Chart container */}
       <div
         ref={chartRef}
         style={{
           width: "100%",
-          height: "350px", // Reduced height to accommodate header
+          height: "350px",
           margin: "0 auto",
         }}
       />

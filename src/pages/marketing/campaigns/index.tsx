@@ -19,7 +19,7 @@ const CreateCampaign: React.FC = () => {
     limitType: "",
   });
 
-  const [potentialAudience] = useState(952);
+  const [potentialAudience] = useState(23562);
 
   const handleGenderChange = (gender: "all" | "male" | "female") => {
     setCampaignData((prev) => ({ ...prev, gender }));

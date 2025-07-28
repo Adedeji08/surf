@@ -18,9 +18,14 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
 }) => {
   const advertiserOptions = [
     { value: "", label: "Select advertiser" },
-    { value: "company-a", label: "Nigerian Breweries" },
-    { value: "company-b", label: "Guiness" },
-    { value: "company-c", label: "Refine Limited" },
+    { value: "company-a", label: "Edo State Government" },
+    { value: "company-b", label: "Basil Mega Mall" },
+    { value: "company-c", label: "Blu Pearl Hotel" },
+    { value: "company-d", label: "Edo Mall" },
+    { value: "company-e", label: "Abuja" },
+    { value: "company-f", label: "Brandlife Limited" },
+    { value: "company-g", label: "Vovida Electronics" },
+    { value: "company-h", label: "Splynx " },
   ];
 
   const limitTypeOptions = [
@@ -45,7 +50,7 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
             value={data.campaignName}
             placeholder="Enter campaign name"
             className="w-full"
-            onChange={(e:any) => onInputChange("campaignName", e.target.value)}
+            onChange={(e: any) => onInputChange("campaignName", e.target.value)}
             autoComplete="off"
           />
         </div>
@@ -73,7 +78,7 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
             placeholder="Start"
             type="date"
             className="w-full"
-            onChange={(e:any) => onInputChange("startDate", e.target.value)}
+            onChange={(e: any) => onInputChange("startDate", e.target.value)}
             autoComplete="off"
           />
 
@@ -83,7 +88,7 @@ const CampaignDetails: React.FC<CampaignDetailsProps> = ({
             placeholder="End"
             type="date"
             className="w-full mt-7"
-            onChange={(e:any) => onInputChange("endDate", e.target.value)}
+            onChange={(e: any) => onInputChange("endDate", e.target.value)}
             autoComplete="off"
           />
         </div>

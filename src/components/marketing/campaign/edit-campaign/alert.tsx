@@ -1,14 +1,5 @@
 import React from "react";
 import { AlertCardProps, DetailRowProps } from "../../../types";
-import {
-  Users,
-  Calendar,
-  Target,
-  Wifi,
-  Zap,
-  LayoutGrid,
-  Flag,
-} from "lucide-react";
 import { AdvetIcon, FlagIcon, GenderIcon, Hotspot, InterestIcon, RangeIcon, ScheduleIcon, TimelineIcon } from "../../../../assets/icon";
 
 export const AlertCard: React.FC<AlertCardProps> = ({
@@ -76,7 +67,7 @@ export const CampaignDetails1: React.FC = () => (
       <DetailRow
         icon={<TimelineIcon/>}
         label="Campaign timeline"
-        value="3/31/2025 12:00 AM - 4/30/2025 12:00 AM"
+        value="02/07/2025 12.00AM to 02/08/2025 12.00AM"
       />
       <DetailRow
         icon={<AdvetIcon />}

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { showToast } from "../toast";
 
 const baseURL =
-  process.env.REACT_APP_BACKEND_URL || "https://surfads.fmac.ng/api/v1";
+  process.env.REACT_APP_BACKEND_URL || "https://ads.surfspot.com.ng/api/v1";
 let unauthorizedHandled = false;
 
 export default function useRequest(

@@ -37,7 +37,7 @@ export function Card(props: CardProps) {
                    radial-gradient(circle at bottom right, #c7d2fe, transparent 30%)`,
       }}
     >
-      <Link to={"/signin"}>
+      <Link to={"/"}>
         <LogoIcon />
       </Link>
 

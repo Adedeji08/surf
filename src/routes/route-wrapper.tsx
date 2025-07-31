@@ -1,27 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { useLocation } from "react-router-dom";
 import Routes from "./index";
-import { GridLoader	 } from "react-spinners";
 
 const RoutesWrapper: React.FC = () => {
-  const [loading, setLoading] = useState(true);
+  const location = useLocation();
+  const isLandingPage = location.pathname === "/";
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1000); 
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="h-screen flex justify-center items-center">
-        <GridLoader	 size={50} color="#3b82f6" loading={loading} />
-      </div>
-    );
-  }
-
-  return <Routes />;
+  return (
+    <div className={`${isLandingPage}`}>
+      <Routes />
+    </div>
+  );
 };
 
 export default RoutesWrapper;

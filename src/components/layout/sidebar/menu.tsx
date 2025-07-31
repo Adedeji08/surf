@@ -61,7 +61,7 @@ const Menu: React.FC = () => {
 
   return (
     <nav className="space-y-1">
-      <MenuItem to="/" icon={<LayoutDashboard size={20} />} label="Dashboard" />
+      <MenuItem to="/dashboard" icon={<LayoutDashboard size={20} />} label="Dashboard" />
 
       {/* Marketing Dropdown */}
       <div className="block">

@@ -57,7 +57,7 @@ const MainRoutes = [
       </AuthGuard>
     ),
     children: [
-      { path: "/", element: <DashboardOverview /> },
+      { path: "/dashboard", element: <DashboardOverview /> },
       { path: "/marketing", element: <MarketingDashboard /> },
       { path: "/create-campaign", element: <CreateCampaign /> },
        { path: "/create-location", element: <CreateWifiLocation /> },

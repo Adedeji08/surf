@@ -1,39 +1,62 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { ClipLoader } from "react-spinners";
+import { useNavigate, useLocation } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 interface AuthGuardProps {
   children: React.ReactNode;
 }
 
+interface DecodedToken {
+  exp: number;
+  [key: string]: any;
+}
+
 const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
   const navigate = useNavigate();
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
-  const [hasAccess, setHasAccess] = useState(false);
+  const location = useLocation();
+  const [isReady, setIsReady] = useState(false);
+  const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
+    const currentPath = location.pathname;
 
+    // No token case
     if (!token) {
-      navigate("/signin", { replace: true });
-      setHasAccess(false);
-    } else {
-      setHasAccess(true);
+      if (currentPath !== "/") {
+        navigate("/", { replace: true });
+      }
+      setShouldRender(currentPath === "/");
+      setIsReady(true);
+      return;
     }
 
-    // Always stop loading after auth check
-    setIsCheckingAuth(false);
-  }, [navigate]);
+    // Token exists case
+    try {
+      const decoded: DecodedToken = jwtDecode(token);
+      const isExpired = decoded.exp * 1000 < Date.now();
 
-  if (isCheckingAuth) {
-    return (
-      <div className="h-screen flex justify-center items-center">
-        <ClipLoader size={50} color="#3b82f6" />
-      </div>
-    );
-  }
+      if (isExpired) {
+        localStorage.clear();
+        navigate("/", { replace: true });
+        setShouldRender(currentPath === "/");
+      } else if (currentPath === "/") {
+        navigate("/dashboard", { replace: true });
+        setShouldRender(false);
+      } else {
+        setShouldRender(true);
+      }
+    } catch (error) {
+      localStorage.clear();
+      navigate("/", { replace: true });
+      setShouldRender(currentPath === "/");
+    } finally {
+      setIsReady(true);
+    }
+  }, [navigate, location]);
 
-  return hasAccess ? <>{children}</> : null;
+  if (!isReady) return null;
+  return shouldRender ? <>{children}</> : null;
 };
 
 export default AuthGuard;

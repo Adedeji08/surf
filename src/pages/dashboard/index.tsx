@@ -27,8 +27,9 @@ interface ChartDataPoint {
   campaignAds?: number;
 }
 
+type TimeRange = "Today" | "Last 7 days" | "Last 30 days" | "Custom range";
+
 const DashboardOverview: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("Last 7 days");
   const [isLoading, setIsLoading] = useState(false);
   const userToken = localStorage.getItem("token");
   const [user, setUser] = useState<Profile | null>(null);
@@ -36,11 +37,12 @@ const DashboardOverview: React.FC = () => {
     Authorization: `Bearer ${userToken}`,
   });
 
-  const tabs = ["Today", "Last 7 days", "Last 30 days", "Custom range"];
+const [activeTab, setActiveTab] = useState<TimeRange>("Last 7 days");
+const tabs: TimeRange[] = ["Today", "Last 7 days", "Last 30 days", "Custom range"];
 
   // Generate metrics based on active tab
-  const generateMetrics = (tab: string): Metric[] => {
-    const chartData = generateChartData(tab); // <-- dynamically get chart data
+const generateMetrics = (tab: TimeRange): Metric[] => {
+  const chartData = generateChartData(tab); // Now type-safe
 
     // Example: sum users
     const sum = (arr: number[]) => arr.reduce((acc, val) => acc + val, 0);
@@ -54,7 +56,6 @@ const DashboardOverview: React.FC = () => {
     const location = sum(chartData.map((d) => Number(d.locations) || 0));
     const SplashPages = sum(chartData.map((d) => d.splashPages ?? 0));
     const CampaignAds = sum(chartData.map((d) => d.campaignAds ?? 0));
-
     return [
       {
         title: "Users",
@@ -133,13 +134,11 @@ const DashboardOverview: React.FC = () => {
   };
 
   // Generate chart data with more realistic patterns based on time range
-const generateChartData = (timeRange: string): ChartDataPoint[] => {
+const generateChartData = (timeRange: TimeRange): ChartDataPoint[] => {
   const now = new Date();
   let days = 7;
-  let baseUsers = 2000; // Base daily users
-  let baseMultiplier = 1;
-
-  // Define target totals for each time range
+  
+  // Predefined static totals (adjust these as needed)
   const targetTotals = {
     "Today": { users: 12543, sessions: 18392, bandwidth: 1.2 * 1000 }, // 1.2TB in GB
     "Last 7 days": { users: 81925, sessions: 139270, bandwidth: 14443.03 * 1000 },
@@ -147,27 +146,19 @@ const generateChartData = (timeRange: string): ChartDataPoint[] => {
     "Custom range": { users: 89234, sessions: 156743, bandwidth: 8.3 * 1000 }
   };
 
+  // Set days based on time range
   switch (timeRange) {
-    case "Today":
-      days = 24; // 24 hours for today
-      baseMultiplier = targetTotals["Today"].users / (baseUsers * 0.2);
-      break;
-    case "Last 7 days":
-      days = 7;
-      baseMultiplier = targetTotals["Last 7 days"].users / (baseUsers * days);
-      break;
-    case "Last 30 days":
-      days = 30;
-      baseMultiplier = targetTotals["Last 30 days"].users / (baseUsers * days);
-      break;
-    case "Custom range":
-      days = 14;
-      baseMultiplier = targetTotals["Custom range"].users / (baseUsers * days);
-      break;
-    default:
-      days = 7;
-      baseMultiplier = 1;
+    case "Today": days = 24; break; // 24 hours
+    case "Last 7 days": days = 7; break;
+    case "Last 30 days": days = 30; break;
+    case "Custom range": days = 14; break;
+    default: days = 7;
   }
+
+  // Calculate daily values that sum to the target totals
+  const dailyUsers = Math.floor(targetTotals[timeRange].users / days);
+  const dailySessions = Math.floor(targetTotals[timeRange].sessions / days);
+  const dailyBandwidth = Math.floor(targetTotals[timeRange].bandwidth / days);
 
   return Array.from({ length: days }, (_, i) => {
     let date: Date;
@@ -175,54 +166,33 @@ const generateChartData = (timeRange: string): ChartDataPoint[] => {
 
     if (timeRange === "Today") {
       date = new Date(now.getTime() - (days - 1 - i) * 60 * 60 * 1000);
-      dateStr = date.toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      });
+      dateStr = date.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false });
     } else {
       date = new Date(now.getTime() - (days - 1 - i) * 24 * 60 * 60 * 1000);
-      dateStr = date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      });
+      dateStr = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
     }
-
-    const dayOfWeek = date.getDay();
-    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-    const weekendMultiplier = isWeekend ? 0.7 : 1;
-    const dailyVariation = 0.8 + Math.random() * 0.4; // Random variation between 0.8 and 1.2
-
-    // Calculate values that will sum to the target totals
-    const dailyUsers = Math.floor(baseUsers * baseMultiplier * dailyVariation * weekendMultiplier);
-    const dailySessions = Math.floor(dailyUsers * 1.7); // ~1.7 sessions per user
-    const dailyBandwidth = Math.floor(dailyUsers * 0.2); // ~0.2GB per user
-    const dailyImpressions = Math.floor(dailyUsers * 1.2); // ~1.2 impressions per user
 
     return {
       date: dateStr,
       users: dailyUsers,
       sessions: dailySessions,
       bandwidth: dailyBandwidth,
-      impressions: dailyImpressions,
-      hotspots: Math.floor((Math.random() * 5 + 1) * baseMultiplier),
-      locations: Math.floor((Math.random() * 3 + 1) * baseMultiplier),
-      splashPages: Math.floor((Math.random() * 10 + 5) * baseMultiplier),
-      campaignAds: Math.floor((Math.random() * 8 + 2) * baseMultiplier),
+      impressions: Math.floor(dailyUsers * 1.2), // Static multiplier
+      hotspots: Math.floor(dailyUsers * 0.1),    // 10% of users
+      locations: Math.floor(dailyUsers * 0.05),  // 5% of users
+      splashPages: Math.floor(dailyUsers * 0.3), // 30% of users
+      campaignAds: Math.floor(dailyUsers * 0.2), // 20% of users
     };
   });
 };
 
   // Handle tab change with loading state
-  const handleTabChange = async (tab: string) => {
-    setIsLoading(true);
-    setActiveTab(tab);
-
-    // Simulate API call delay
-    await new Promise((resolve) => setTimeout(resolve, 500));
-
-    setIsLoading(false);
-  };
+const handleTabChange = async (tab: TimeRange) => {
+  setIsLoading(true);
+  setActiveTab(tab);
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  setIsLoading(false);
+};
 
   const metrics = generateMetrics(activeTab);
   const chartData = generateChartData(activeTab);

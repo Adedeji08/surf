@@ -18,7 +18,9 @@ const Footer = () => {
               </p>
               <div className="flex space-x-4">
                 <a
-                  href="#"
+                  href="https://web.facebook.com/surfspottech/?_rdc=1&_rdr"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   <Facebook className="h-6 w-6" />
@@ -85,7 +87,7 @@ const Footer = () => {
                     href="mailto:hello@wifiads.com"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
-                    hello@wifiads.com
+                   info@surfspotonline.com
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -94,12 +96,12 @@ const Footer = () => {
                     href="tel:+15551234567"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
-                    +1 (555) 123-4567
+                    +234 808 8555 855 
                   </a>
                 </li>
                 <li className="flex items-center">
                   <MapPin className="h-4 w-4 mr-3 text-gray-400" />
-                  <span className="text-gray-400">San Francisco, CA</span>
+                  <span className="text-gray-400">Nigeria</span>
                 </li>
               </ul>
             </div>
@@ -107,7 +109,7 @@ const Footer = () => {
 
           <div className="border-t border-gray-800 mt-12 pt-8 text-center">
             <p className="text-gray-400">
-              © 2024 WiFiAds. All rights reserved.
+              © 2025 WiFiAds. All rights reserved.
             </p>
           </div>
         </div>

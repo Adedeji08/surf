@@ -41,21 +41,6 @@ const HeroSection = () => {
                   <span className="ml-2">→</span>
                 </button>
               </div>
-
-              <div className="flex flex-col sm:flex-row gap-6 text-sm text-gray-600">
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-2" />
-                  14-day free trial
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-2" />
-                  No credit card required
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-2" />
-                  Cancel anytime
-                </div>
-              </div>
             </div>
 
             <div className="lg:pl-8">
@@ -64,7 +49,7 @@ const HeroSection = () => {
                   <StatCard
                     icon={<Wifi className="h-6 w-6 text-blue-600" />}
                     title="Connected Users"
-                    value="81,921"
+                    value="4 million+"
                     color="bg-blue-100"
                   />
                   <StatCard
@@ -76,7 +61,7 @@ const HeroSection = () => {
                   <StatCard
                     icon={<BarChart3 className="h-6 w-6 text-purple-600" />}
                     title="Revenue Generated"
-                    value="₦12,145,948"
+                    value="17k+"
                     color="bg-purple-100"
                   />
                 </div>

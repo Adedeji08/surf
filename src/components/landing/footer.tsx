@@ -26,13 +26,17 @@ const Footer = () => {
                   <Facebook className="h-6 w-6" />
                 </a>
                 <a
-                  href="#"
+                  href="https://x.com/mysurfspot"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   <Twitter className="h-6 w-6" />
                 </a>
                 <a
-                  href="#"
+                  href="https://www.linkedin.com/company/mysurfspot/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   <Linkedin className="h-6 w-6" />
@@ -87,7 +91,7 @@ const Footer = () => {
                     href="mailto:hello@wifiads.com"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
-                   info@surfspotonline.com
+                    info@surfspotonline.com
                   </a>
                 </li>
                 <li className="flex items-center">
@@ -96,7 +100,7 @@ const Footer = () => {
                     href="tel:+15551234567"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
-                    +234 808 8555 855 
+                    +234 808 8555 855
                   </a>
                 </li>
                 <li className="flex items-center">

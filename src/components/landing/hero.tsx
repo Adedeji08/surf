@@ -1,6 +1,8 @@
 import { BarChart3, CheckCircle, Target, Wifi } from "lucide-react";
 import React from "react";
 import { StatCardProps } from "../../pages/landing/types";
+import { useNavigate } from "react-router-dom";
+import { showToast } from "../toast";
 
 const StatCard: React.FC<StatCardProps> = ({ icon, title, value, color }) => (
   <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
@@ -13,6 +15,14 @@ const StatCard: React.FC<StatCardProps> = ({ icon, title, value, color }) => (
 );
 
 const HeroSection = () => {
+  const navigate = useNavigate();
+  function handleSignIn() {
+    showToast("Signup for a free trial", true, {
+      position: "top-right",
+    });
+    navigate("/signup");
+  }
+
   return (
     <>
       {/* Hero Section */}
@@ -36,7 +46,7 @@ const HeroSection = () => {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                <button className="bg-[#3730A3] text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center">
+                <button onClick={handleSignIn} className="bg-[#3730A3] text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center">
                   Start Free Trial
                   <span className="ml-2">→</span>
                 </button>

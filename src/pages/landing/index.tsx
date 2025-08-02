@@ -6,6 +6,7 @@ import Features from "../../components/landing/features";
 import Statistics from "../../components/landing/statistics";
 import Cta from "../../components/landing/cta";
 import Footer from "../../components/landing/footer";
+import TestimonialSection from "../../components/landing/testimonials";
 
 const WiFiAdsLanding: React.FC = () => {
   return (
@@ -17,6 +18,8 @@ const WiFiAdsLanding: React.FC = () => {
       <Features />
 
       <Statistics />
+
+      <TestimonialSection />
 
       <Cta />
 

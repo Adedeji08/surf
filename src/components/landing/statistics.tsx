@@ -23,19 +23,19 @@ const Statistics = () => {
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            <Metric value="50K+" label="Active Venues" color="text-[#3730A3]" />
+            <Metric value="17K+" label="Active Venues" color="text-[#3730A3]" />
             <Metric
-              value="2M+"
+              value="520K+"
               label="Daily Connections"
               color="text-[#3730A3]"
             />
             <Metric
-              value="95%"
+              value="94%"
               label="Customer Satisfaction"
               color="text-[#3730A3]"
             />
             <Metric
-              value="150+"
+              value="25"
               label="Countries Served"
               color="text-[#3730A3]"
             />

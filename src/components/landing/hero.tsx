@@ -58,8 +58,8 @@ const HeroSection = () => {
                 <div className="grid gap-6">
                   <StatCard
                     icon={<Wifi className="h-6 w-6 text-blue-600" />}
-                    title="Connected Users"
-                    value="4 million+"
+                    title="Users"
+                    value="5 million+"
                     color="bg-blue-100"
                   />
                   <StatCard
@@ -70,7 +70,7 @@ const HeroSection = () => {
                   />
                   <StatCard
                     icon={<BarChart3 className="h-6 w-6 text-purple-600" />}
-                    title="Revenue Generated"
+                    title="Wifi Locations"
                     value="17k+"
                     color="bg-purple-100"
                   />

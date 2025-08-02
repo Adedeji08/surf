@@ -18,7 +18,7 @@ const Statistics = () => {
               Trusted by Industry Leaders
             </h2>
             <p className="text-xl text-gray-600">
-              Join thousands of businesses already growing with WiFiAds
+              Join thousands of businesses already growing with SurfAds
             </p>
           </div>
 

@@ -97,7 +97,7 @@ const Footer = () => {
                 <li className="flex items-center">
                   <Phone className="h-4 w-4 mr-3 text-gray-400" />
                   <a
-                    href="tel:+15551234567"
+                    href="tel:+2348088555855"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
                     +234 808 8555 855
@@ -105,7 +105,7 @@ const Footer = () => {
                 </li>
                 <li className="flex items-center">
                   <MapPin className="h-4 w-4 mr-3 text-gray-400" />
-                  <span className="text-gray-400">Nigeria</span>
+                  <span className="text-gray-400">Benin, Lagos, Abuja</span>
                 </li>
               </ul>
             </div>
